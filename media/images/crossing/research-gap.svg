@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="900" viewBox="0 0 1480 900" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B2D8C"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2F6B4F"/></marker>
+</defs>
+<rect width="1480" height="900" fill="#FFFFFF"/>
+<text x="539.0" y="84" font-size="18" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">CONVENTIONAL INTERSECTION</text>
+<text x="1137.0" y="84" font-size="18" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">ALL-PHASE CROSSING</text>
+<text x="539.0" y="108" font-size="15" fill="#8C887F" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">turning cars cross the path of people walking</text>
+<text x="1137.0" y="108" font-size="15" fill="#8C887F" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">a phase where every car is red</text>
+<text x="24" y="210" font-size="18" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">LEARNED</text>
+<text x="24" y="233" font-size="18" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">TIMING</text>
+<text x="24" y="270" font-size="15" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">timing adapts to</text>
+<text x="24" y="290" font-size="15" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">flow in real time</text>
+<text x="24" y="551.0" font-size="18" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">FIXED</text>
+<text x="24" y="574.0" font-size="18" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">TIMING</text>
+<text x="24" y="611.0" font-size="15" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">cycle and thresholds</text>
+<text x="24" y="631.0" font-size="15" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">decided in advance</text>
+<rect x="240" y="118" width="1196" height="682" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<line x1="838.0" y1="118" x2="838.0" y2="800" stroke="#111111" stroke-width="2"/>
+<line x1="240" y1="459.0" x2="1436" y2="459.0" stroke="#111111" stroke-width="2"/>
+<text x="270" y="174" font-size="23" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">DRL signal control</text>
+<line x1="270" y1="194" x2="808.0" y2="194" stroke="#111111" stroke-width="1.5"/>
+<text x="270" y="228" font-size="16" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Shabestary &amp; Abdulhai, 2022</text>
+<text x="270" y="251" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">raw sensory input, minimise intersection delay</text>
+<text x="270" y="286" font-size="16" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Yazdani et al., 2023</text>
+<text x="270" y="309" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">total user delay replaces total vehicle delay</text>
+<text x="270" y="344" font-size="16" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Ren et al., 2025</text>
+<text x="270" y="367" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">pedestrian reaction time inside the phase design</text>
+<text x="270" y="408.0" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">Pedestrians have entered the objective function.</text>
+<text x="270" y="429.0" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">The layout underneath is still an ordinary intersection.</text>
+<text x="270" y="515.0" font-size="23" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Conventional signal timing</text>
+<line x1="270" y1="535.0" x2="808.0" y2="535.0" stroke="#111111" stroke-width="1.5"/>
+<text x="270" y="569.0" font-size="16" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Fixed cycle and actuated control</text>
+<text x="270" y="592.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">green split set in advance, or extended by a vehicle detector</text>
+<text x="270" y="627.0" font-size="16" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">SCOOT / SCATS</text>
+<text x="270" y="650.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">adaptive across a network, still optimising vehicle delay</text>
+<text x="270" y="749.0" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">A pedestrian appears once, as a minimum-green constraint.</text>
+<text x="270" y="770.0" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">Satisfy it and the rest of the cycle belongs to the cars.</text>
+<text x="868.0" y="515.0" font-size="23" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">All-phase applicability studies</text>
+<line x1="868.0" y1="535.0" x2="1406.0" y2="535.0" stroke="#111111" stroke-width="1.5"/>
+<text x="868.0" y="569.0" font-size="16" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Wang &amp; Cai, 2021</text>
+<text x="868.0" y="592.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">safety and efficiency monetised, timing solved by GA</text>
+<text x="868.0" y="627.0" font-size="16" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Dai et al., 2025</text>
+<text x="868.0" y="650.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">turning ratio 0.5, diagonal crossing 0.6, 680 ped/h</text>
+<text x="868.0" y="749.0" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">The conflict is gone. Flow is treated as a constant, so the</text>
+<text x="868.0" y="770.0" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">question is only whether to build it, asked once.</text>
+<rect x="854.0" y="134" width="566.0" height="309.0" fill="#FCFAFE" stroke="#6B2D8C" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="1137.0" y="214" font-size="30" fill="#6B2D8C" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">nothing here</text>
+<text x="1137.0" y="250" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">the two literatures do not read each other</text>
+<line x1="1017.0" y1="286" x2="1257.0" y2="286" stroke="#6B2D8C" stroke-width="2"/>
+<text x="1137.0" y="330" font-size="21" fill="#6B2D8C" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="2.5">THIS PROJECT</text>
+<text x="1137.0" y="366" font-size="16.5" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">an all-phase layout whose timing is learned,</text>
+<text x="1137.0" y="391" font-size="16.5" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">with pedestrian waiting time written directly</text>
+<text x="1137.0" y="416" font-size="16.5" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">into the reward function</text>
+</svg>

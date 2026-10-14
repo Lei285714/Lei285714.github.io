@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="910" viewBox="0 0 1500 910" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B2D8C"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2F6B4F"/></marker>
+</defs>
+<rect width="1500" height="910" fill="#FFFFFF"/>
+<polyline points="1340 100 1340 54 190 54 190 100" fill="none" stroke="#111111" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="765" y="44" font-size="15.5" fill="#8C887F" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">the signal is applied, the world moves on</text>
+<rect x="50" y="100" width="280" height="220" fill="#F2F0EB" stroke="#111111" stroke-width="2.2"/>
+<text x="70" y="134" font-size="19" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.6">SUMO ENVIRONMENT</text>
+<line x1="70" y1="148" x2="310" y2="148" stroke="#111111" stroke-width="1.4"/>
+<text x="70" y="178" font-size="15.2" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">four-arm intersection built</text>
+<text x="70" y="200" font-size="15.2" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">in netedit, with crosswalks</text>
+<text x="70" y="222" font-size="15.2" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">vehicles: Poisson arrivals</text>
+<text x="70" y="244" font-size="15.2" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">pedestrians: random arrivals</text>
+<text x="70" y="266" font-size="15.2" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">read and driven through TraCI</text>
+<path d="M330 210 L380 210" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="380" y="100" width="260" height="220" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="400" y="134" font-size="19" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.6">STATE</text>
+<line x1="400" y1="148" x2="620" y2="148" stroke="#111111" stroke-width="1.4"/>
+<text x="400" y="178" font-size="14.6" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">lane level aggregated</text>
+<text x="400" y="199" font-size="14.6" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">to intersection level</text>
+<text x="400" y="220" font-size="14.6" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">queue length, mean speed,</text>
+<text x="400" y="241" font-size="14.6" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">pedestrian count, waiting time</text>
+<text x="400" y="262" font-size="14.6" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">+ current phase, time left</text>
+<text x="400" y="283" font-size="14.6" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">8 features per intersection</text>
+<path d="M640 210 L690 210" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="690" y="100" width="490" height="400" fill="#FCFAFE" stroke="#6B2D8C" stroke-width="2.6"/>
+<text x="710" y="134" font-size="19" fill="#6B2D8C" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.6">HPPO AGENT</text>
+<text x="1160" y="134" font-size="15" fill="#8C887F" font-weight="400" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">hybrid actor–critic</text>
+<line x1="710" y1="148" x2="1160" y2="148" stroke="#6B2D8C" stroke-width="1.4"/>
+<rect x="710" y="166" width="450" height="56" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+<text x="935.0" y="190" font-size="15.5" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">shared network</text>
+<text x="935.0" y="211" font-size="14.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">FC(128) + ReLU, twice  →  128-d features</text>
+<path d="M776 222 L776 258" fill="none" stroke="#6B2D8C" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="710" y="260" width="134" height="220" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+<text x="777" y="286" font-size="13.6" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="0.8">PHASE HEAD</text>
+<line x1="724" y1="296" x2="830" y2="296" stroke="#111111" stroke-width="1.2"/>
+<text x="777" y="316.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">FC 128 → 5</text>
+<text x="777" y="335.5" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">categorical</text>
+<text x="777" y="374.5" font-size="13.6" fill="#111111" font-weight="700" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">P ∈ {0 … 4}</text>
+<text x="777" y="413.5" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">which phase</text>
+<text x="777" y="433.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">runs next</text>
+<text x="777" y="472.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">discrete</text>
+<path d="M930 222 L930 258" fill="none" stroke="#6B2D8C" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="864" y="260" width="134" height="220" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+<text x="931" y="286" font-size="13.6" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="0.8">DURATION HEAD</text>
+<line x1="878" y1="296" x2="984" y2="296" stroke="#111111" stroke-width="1.2"/>
+<text x="931" y="316.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">FC 128 → 1</text>
+<text x="931" y="335.5" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Gaussian μ, σ</text>
+<text x="931" y="355.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">tanh, rescaled</text>
+<text x="931" y="374.5" font-size="13.6" fill="#111111" font-weight="700" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">[10, 25] s</text>
+<text x="931" y="413.5" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">how long it</text>
+<text x="931" y="433.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">runs</text>
+<text x="931" y="472.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">continuous</text>
+<path d="M1084 222 L1084 258" fill="none" stroke="#6B2D8C" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="1018" y="260" width="134" height="220" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+<text x="1085" y="286" font-size="13.6" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="0.8">VALUE HEAD</text>
+<line x1="1032" y1="296" x2="1138" y2="296" stroke="#111111" stroke-width="1.2"/>
+<text x="1085" y="316.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">FC 128 → 1</text>
+<text x="1085" y="355.0" font-size="13.6" fill="#111111" font-weight="700" text-anchor="middle" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">V(s)</text>
+<text x="1085" y="394.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">baseline for</text>
+<text x="1085" y="413.5" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">the advantage</text>
+<text x="1085" y="472.0" font-size="13.6" fill="#5A5751" font-weight="400" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">critic</text>
+<path d="M1180 210 L1230 210" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="1230" y="100" width="220" height="220" fill="#F2F0EB" stroke="#111111" stroke-width="2.2"/>
+<text x="1250" y="134" font-size="19" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.6">ACTION</text>
+<line x1="1250" y1="148" x2="1430" y2="148" stroke="#111111" stroke-width="1.4"/>
+<text x="1250" y="182" font-size="18" fill="#111111" font-weight="700" text-anchor="start" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">a = (P, T)</text>
+<text x="1250" y="214.0" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">P mapped to the real</text>
+<text x="1250" y="234.5" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">SUMO phase index</text>
+<text x="1250" y="255.0" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">setPhase()</text>
+<text x="1250" y="275.5" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">setPhaseDuration(T)</text>
+<text x="1250" y="296.0" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">held until the next</text>
+<text x="1250" y="316.5" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">decision is taken</text>
+<path d="M190 320 L190 620" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#ah)"/>
+<text x="204" y="470" font-size="15" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">every simulation step</text>
+<path d="M760 500 L760 620" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#ah)"/>
+<text x="774" y="566" font-size="15" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">one row per decision</text>
+<polyline points="1065 620 1065 500" fill="none" stroke="#6B2D8C" stroke-width="2.4" marker-end="url(#ahp)"/>
+<text x="1079" y="566" font-size="15" fill="#6B2D8C" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">policy update</text>
+<rect x="50" y="620" width="350" height="230" fill="#F2F0EB" stroke="#111111" stroke-width="2.2"/>
+<text x="70" y="654" font-size="19" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.6">REWARD</text>
+<line x1="70" y1="668" x2="380" y2="668" stroke="#111111" stroke-width="1.4"/>
+<text x="70" y="700" font-size="15.5" fill="#111111" font-weight="700" text-anchor="start" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">r = −(0.5 · veh_z + 0.5 · ped_z)</text>
+<text x="70" y="736" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">veh  = queued vehicles + 0.1 · vehicle count</text>
+<text x="70" y="757" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">ped  = total waiting seconds + 0.5 · count</text>
+<text x="70" y="778" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif"></text>
+<text x="70" y="799" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">both z-scored online, clipped to ±5,</text>
+<text x="70" y="820" font-size="14.4" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">then averaged over the whole phase</text>
+<path d="M400 735 L450 735" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="450" y="620" width="380" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="470" y="654" font-size="19" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.6">ROLLOUT BUFFER</text>
+<line x1="470" y1="668" x2="810" y2="668" stroke="#111111" stroke-width="1.4"/>
+<text x="470" y="698" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">one buffer per intersection</text>
+<text x="470" y="719" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">written once per decision,</text>
+<text x="470" y="740" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">not once per simulation step</text>
+<text x="470" y="761" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif"></text>
+<text x="470" y="782" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">( s, P, u, log π, V(s), mean r )</text>
+<text x="470" y="803" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif"></text>
+<text x="470" y="824" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">flushed at 64 decisions</text>
+<path d="M830 735 L880 735" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="880" y="620" width="370" height="230" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="900" y="654" font-size="19" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.6">PPO UPDATE</text>
+<line x1="900" y1="668" x2="1230" y2="668" stroke="#111111" stroke-width="1.4"/>
+<text x="900" y="698" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">GAE advantage, discounted return</text>
+<text x="900" y="719" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">clipped surrogate objective</text>
+<text x="900" y="740" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">value loss + entropy bonus</text>
+<text x="900" y="761" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif"></text>
+<text x="900" y="782" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">all three heads learn from the</text>
+<text x="900" y="803" font-size="14.8" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">same shared representation</text>
+</svg>

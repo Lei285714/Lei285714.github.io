@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="560" viewBox="0 0 1340 560" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B2D8C"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2F6B4F"/></marker>
+<marker id="ahx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
+</defs>
+<rect width="1340" height="560" fill="#FFFFFF"/>
+<rect x="60" y="60" width="740" height="100" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="86" y="124" font-size="34" fill="#8C887F" font-weight="700" text-anchor="start" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">4</text>
+<text x="140" y="106" font-size="23" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.8">AESTHETICS</text>
+<text x="140" y="136" font-size="16" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">whether the crossing feels like part of a place worth being in</text>
+<rect x="60" y="170" width="740" height="100" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="86" y="234" font-size="34" fill="#8C887F" font-weight="700" text-anchor="start" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">3</text>
+<text x="140" y="216" font-size="23" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.8">COMFORT</text>
+<text x="140" y="246" font-size="16" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">width, surface, shade, somewhere to stand while you wait</text>
+<rect x="60" y="280" width="740" height="100" fill="#FDF3F1" stroke="#C2402A" stroke-width="2.2"/>
+<text x="86" y="344" font-size="34" fill="#8C887F" font-weight="700" text-anchor="start" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">2</text>
+<text x="140" y="326" font-size="23" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.8">CONVENIENCE</text>
+<text x="140" y="356" font-size="16" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">how long the wait is, how far the detour, how many stages</text>
+<rect x="60" y="390" width="740" height="100" fill="#F1F6F3" stroke="#2F6B4F" stroke-width="2.2"/>
+<text x="86" y="454" font-size="34" fill="#8C887F" font-weight="700" text-anchor="start" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">1</text>
+<text x="140" y="436" font-size="23" fill="#111111" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.8">SAFETY</text>
+<text x="140" y="466" font-size="16" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">whether a turning vehicle can reach you at all</text>
+<path d="M834 390 L848 390 L848 490 L834 490" fill="none" stroke="#2F6B4F" stroke-width="2.4"/>
+<path d="M848 440.0 L878 440.0" stroke="#2F6B4F" stroke-width="2.4" marker-end="url(#ahx)"/>
+<text x="896" y="426.0" font-size="18" fill="#2F6B4F" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">the all-phase crossing settles this</text>
+<text x="896" y="452.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">every vehicle approach is red, so there is</text>
+<text x="896" y="473.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">no conflict left to have</text>
+<path d="M834 280 L848 280 L848 380 L834 380" fill="none" stroke="#C2402A" stroke-width="2.4"/>
+<path d="M848 330.0 L878 330.0" stroke="#C2402A" stroke-width="2.4" marker-end="url(#ahx)"/>
+<text x="896" y="316.0" font-size="18" fill="#C2402A" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">and it pays for it here</text>
+<text x="896" y="342.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">pedestrian delay rises, in one modelling</text>
+<text x="896" y="363.0" font-size="15.5" fill="#5A5751" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">study by as much as five times</text>
+<text x="60" y="540" font-size="15" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" font-style="italic">The four levels are from Xie et al., 2023. Where the trade-off falls is this project’s reading of them.</text>
+</svg>

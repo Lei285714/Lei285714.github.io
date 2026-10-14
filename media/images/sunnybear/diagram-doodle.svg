@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 470" width="1240" height="470" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<rect x="0" y="0" width="1240" height="470" fill="#FFFFFF"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111111"/></marker><marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B2D8C"/></marker></defs>
+<text x="40" y="44" font-size="13" fill="#8C887F" text-anchor="start" font-weight="600" letter-spacing="2">SOUL DOODLE  ·  WHAT HAPPENS AFTER THE SHUTTER</text>
+<line x1="40" y1="58" x2="1200" y2="58" stroke="#111111" stroke-width="2"/>
+<rect x="40" y="110" width="200" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="140.0" y="143.9" font-size="14" fill="#111111" text-anchor="middle" font-weight="600">Photograph</text>
+<text x="140.0" y="162.9" font-size="14" fill="#111111" text-anchor="middle" >USB camera</text>
+<text x="140.0" y="181.9" font-size="14" fill="#111111" text-anchor="middle" >and OpenCV</text>
+<rect x="275" y="110" width="200" height="96" fill="#FFFFFF" stroke="#6B2D8C" stroke-width="2"/>
+<text x="375.0" y="143.9" font-size="14" fill="#111111" text-anchor="middle" font-weight="600">Cut out</text>
+<text x="375.0" y="162.9" font-size="14" fill="#111111" text-anchor="middle" >RemoveBG API,</text>
+<text x="375.0" y="181.9" font-size="14" fill="#111111" text-anchor="middle" >base64 both ways</text>
+<line x1="242" y1="158.0" x2="271" y2="158.0" stroke="#111111" stroke-width="2" marker-end="url(#a)"/>
+<rect x="510" y="110" width="200" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="610.0" y="143.9" font-size="14" fill="#111111" text-anchor="middle" font-weight="600">Set it moving</text>
+<text x="610.0" y="162.9" font-size="14" fill="#111111" text-anchor="middle" >composited onto</text>
+<text x="610.0" y="181.9" font-size="14" fill="#111111" text-anchor="middle" >a live background</text>
+<line x1="477" y1="158.0" x2="506" y2="158.0" stroke="#111111" stroke-width="2" marker-end="url(#a)"/>
+<rect x="745" y="110" width="200" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="845.0" y="143.9" font-size="14" fill="#111111" text-anchor="middle" font-weight="600">Publish</text>
+<text x="845.0" y="162.9" font-size="14" fill="#111111" text-anchor="middle" >image host</text>
+<text x="845.0" y="181.9" font-size="14" fill="#111111" text-anchor="middle" >returns a URL</text>
+<line x1="712" y1="158.0" x2="741" y2="158.0" stroke="#111111" stroke-width="2" marker-end="url(#a)"/>
+<rect x="980" y="110" width="200" height="96" fill="#FFFFFF" stroke="#6B2D8C" stroke-width="2"/>
+<text x="1080.0" y="143.9" font-size="14" fill="#111111" text-anchor="middle" font-weight="600">Read it</text>
+<text x="1080.0" y="162.9" font-size="14" fill="#111111" text-anchor="middle" >the agent reads</text>
+<text x="1080.0" y="181.9" font-size="14" fill="#111111" text-anchor="middle" >the drawing</text>
+<line x1="947" y1="158.0" x2="976" y2="158.0" stroke="#111111" stroke-width="2" marker-end="url(#a)"/>
+<rect x="510" y="268" width="200" height="56" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+<text x="610.0" y="301.25" font-size="15" fill="#111111" text-anchor="middle" font-weight="600">Analysis, paged</text>
+<polyline points="1080,208 1080,244 610,244 610,266" fill="none" stroke="#111111" stroke-width="2" marker-end="url(#a)"/>
+<text x="40" y="362" font-size="14" fill="#111111" text-anchor="start" >Two of these five steps are somebody else’s service, and that is the weak joint. RemoveBG does not always find the edge of a</text>
+<text x="40" y="386" font-size="14" fill="#111111" text-anchor="start" >crayon drawing on lined paper, and when it misses, the whole chain fails. In the trial it sometimes took three or four tries.</text>
+<text x="40" y="424" font-size="13" fill="#6B2D8C" text-anchor="start" >Boxes outlined in purple depend on an external service.</text>
+</svg>

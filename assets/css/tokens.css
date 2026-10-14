@@ -1,0 +1,68 @@
+/* ==========================================================================
+   tokens.css — 设计变量 / Design tokens
+   改配色、字体、间距只需要动这个文件。内容文件永远不碰样式。
+   ========================================================================== */
+
+:root {
+  --font-sans: "Helvetica Neue", "Inter", "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --fs-xs: 12px;  --fs-sm: 13px;  --fs-base: 15px; --fs-md: 17px;
+  --fs-lg: 22px;  --fs-xl: 30px;  --fs-2xl: 42px;  --fs-3xl: 62px;
+  --lh-tight: 1.14;  --lh-body: 1.72;
+
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px;
+
+  --bw: 2px;  --bw-thick: 3px;
+  --track-w: 15px;          /* 地铁线宽 */
+  --bar-h: 60px;            /* 顶栏自身的高度 */
+  --bar-shift: 0;           /* 顶栏收起进度 0→1。转场时由镜头补间逐帧驱动 */
+  --topbar-h: calc(var(--bar-h) * (1 - var(--bar-shift)));  /* 它在版面里占的高度 */
+  --strip-h: 160px;         /* 线路条形图高度（缩略图是同尺寸正方形） */
+
+  /* 内容页版式。出血宽度是从这几个变量算出来的，改栏宽不用改任何一个块。 */
+  --page-max: 1520px;         /* 普通站点的页面最大宽度 */
+  --page-max-feature: 1760px; /* 作品集站点：正文收窄，图片放开 */
+  --side-w: 288px;            /* 左侧栏宽度 */
+  --page-gap: var(--sp-8);    /* 侧栏与正文之间的沟槽 */
+  --page-pad: var(--sp-7);    /* 页面左右内边距 */
+  --measure: 68ch;            /* 作品集版式下正文的可读行宽 */
+
+  /* 动效。app.css 里的 transition 靠这两个，丢了会导致所有过渡直接失效 */
+  --dur: 950ms;
+  --ease: cubic-bezier(0.66, 0, 0.2, 1);
+
+  /* 浅色 */
+  --c-bg: #F2F0EB;      --c-bg-2: #E7E4DC;   --c-surface: #FFFFFF;
+  --c-ink: #111111;     --c-ink-2: #5A5751;  --c-ink-3: #8C887F;
+  --c-rule: #111111;    --c-rule-soft: rgba(17,17,17,.16);
+  --c-grid: rgba(17,17,17,.055);
+  --c-veil: rgba(242,240,235,.82);
+
+  --c-academic: #23378C;
+  --c-express:  #6B2D8C;
+  --c-life:     #C2402A;
+  --c-about:    #4C4A45;
+  --c-blog:     #2F6B4F;
+  --c-contact:  #9A6B12;
+}
+
+[data-theme="dark"] {
+  --c-bg: #101113;      --c-bg-2: #191B1E;   --c-surface: #16181B;
+  --c-ink: #F0EEE8;     --c-ink-2: #A8A49C;  --c-ink-3: #6E6A63;
+  --c-rule: #F0EEE8;    --c-rule-soft: rgba(240,238,232,.20);
+  --c-grid: rgba(240,238,232,.05);
+  --c-veil: rgba(16,17,19,.84);
+
+  --c-academic: #7E92E8;
+  --c-express:  #BD8CDD;
+  --c-life:     #EE7A5E;
+  --c-about:    #9A968E;
+  --c-blog:     #66B98E;
+  --c-contact:  #D6A748;
+}
+
+/* 全站零圆角 —— 直角是这个设计的语言 */
+*, *::before, *::after { border-radius: 0 !important; }

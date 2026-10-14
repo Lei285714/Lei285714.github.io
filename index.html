@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-era="modern">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>个人网站</title>
+<meta name="description" content="个人博客与作品集 / Personal journal and portfolio">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/retro.css">
+</head>
+<body data-view="home">
+
+  <header id="topbar"></header>
+
+  <!-- 地铁平面：整站内容都挂在这一张平面上，镜头在上面移动 -->
+  <main id="stage"><div id="plane"></div></main>
+
+  <!-- 方形总图缩略图（进入线路后出现在条形图左侧） -->
+  <button id="minimap" aria-label="Back to Central"></button>
+
+  <!-- 整页内容 -->
+  <section id="content"></section>
+
+  <!-- 首页浮层 -->
+  <div id="homecard"></div>
+  <p id="hint"></p>
+
+  <!-- 直快线封面：地址 #/express 时显示 -->
+  <div id="portcover" hidden>
+    <div class="portcover__box">
+      <p class="portcover__sub"></p>
+      <h2 class="portcover__title"></h2>
+      <div class="portcover__acts">
+        <button class="portcover__btn portcover__btn--go" data-act="port-enter"></button>
+        <button class="portcover__btn portcover__btn--out" data-act="port-exit"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 老版（1995）视图 -->
+  <div id="retro"></div>
+
+  <!-- ==========================================================
+       加载顺序：core → content → blocks/map/minimap/app
+       新增项目时在 content 那一段加一行。
+       全部普通 <script>，双击本地打开也能跑，不需要服务器。
+       ========================================================== -->
+  <script src="assets/js/core.js"></script>
+
+  <script src="content/_config.js"></script>
+  <script src="content/home.js"></script>
+  <script src="content/info/about.js"></script>
+  <script src="content/info/blog.js"></script>
+  <script src="content/info/contact.js"></script>
+  <!-- 直快线六站，按 _config.js 的 order 从大尺度到小尺度 -->
+  <script src="content/projects/himcm.js"></script>
+  <script src="content/projects/crossing.js"></script>
+  <script src="content/projects/parking.js"></script>
+  <script src="content/projects/aileap.js"></script>
+  <script src="content/projects/sunnybear.js"></script>
+  <script src="content/projects/shidunzi.js"></script>
+  <!-- 学术线 / 生活线 / 换乘站 -->
+  <script src="content/projects/tuxun.js"></script>
+  <script src="content/projects/stage.js"></script>
+  <script src="content/projects/valyrian.js"></script>
+  <script src="content/projects/mdc.js"></script>
+  <script src="content/projects/modular.js"></script>
+  <script src="content/projects/eraser.js"></script>
+  <script src="content/projects/oss.js"></script>
+  <script src="content/projects/charity.js"></script>
+  <script src="content/projects/p02.js"></script>
+  <script src="content/projects/p09.js"></script>
+
+  <script src="assets/js/blocks.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/minimap.js"></script>
+  <script src="assets/js/trains.js"></script>
+  <script src="assets/js/drawio.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>

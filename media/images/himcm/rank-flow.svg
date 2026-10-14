@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="800" viewBox="0 0 1420 800" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
+<marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B2D8C"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2F6B4F"/></marker>
+</defs>
+<rect width="1420" height="800" fill="#FFFFFF"/>
+<text x="340" y="72" font-size="16" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">BASELINE</text>
+<line x1="340" y1="118" x2="340" y2="708" stroke="#8C887F" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="660" y="72" font-size="16" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">GREEN ENERGY</text>
+<text x="660" y="94" font-size="16" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">FIRST</text>
+<line x1="660" y1="118" x2="660" y2="708" stroke="#8C887F" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="980" y="72" font-size="16" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">RESOURCE SAVING</text>
+<text x="980" y="94" font-size="16" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">FIRST</text>
+<line x1="980" y1="118" x2="980" y2="708" stroke="#8C887F" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="1300" y="72" font-size="16" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">VENUE OPERATIONS</text>
+<text x="1300" y="94" font-size="16" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.4">FIRST</text>
+<line x1="1300" y1="118" x2="1300" y2="708" stroke="#8C887F" stroke-width="1" stroke-dasharray="3 5"/>
+<text x="196" y="156" font-size="17" fill="#8C887F" font-weight="700" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">1</text>
+<text x="196" y="244" font-size="17" fill="#8C887F" font-weight="700" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">2</text>
+<text x="196" y="332" font-size="17" fill="#8C887F" font-weight="700" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">3</text>
+<text x="196" y="420" font-size="17" fill="#8C887F" font-weight="700" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">4</text>
+<text x="196" y="508" font-size="17" fill="#8C887F" font-weight="700" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">5</text>
+<text x="196" y="596" font-size="17" fill="#8C887F" font-weight="700" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">6</text>
+<text x="196" y="684" font-size="17" fill="#8C887F" font-weight="700" text-anchor="end" font-family="SF Mono, JetBrains Mono, Menlo, Consolas, monospace">7</text>
+<text x="196" y="100" font-size="13.5" fill="#8C887F" font-weight="700" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif" letter-spacing="1.2">RANK</text>
+<polyline points="340 150 660 150 980 414 1300 238" fill="none" stroke="#6B2D8C" stroke-width="3.6"/>
+<circle cx="340" cy="150" r="6" fill="#6B2D8C"/>
+<circle cx="660" cy="150" r="6" fill="#6B2D8C"/>
+<circle cx="980" cy="414" r="6" fill="#6B2D8C"/>
+<circle cx="1300" cy="238" r="6" fill="#6B2D8C"/>
+<text x="318" y="156" font-size="16.5" fill="#6B2D8C" font-weight="700" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Las Vegas</text>
+<text x="1322" y="244" font-size="16.5" fill="#6B2D8C" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Las Vegas</text>
+<polyline points="340 414 660 414 980 150 1300 150" fill="none" stroke="#C2402A" stroke-width="3.6"/>
+<circle cx="340" cy="414" r="6" fill="#C2402A"/>
+<circle cx="660" cy="414" r="6" fill="#C2402A"/>
+<circle cx="980" cy="150" r="6" fill="#C2402A"/>
+<circle cx="1300" cy="150" r="6" fill="#C2402A"/>
+<text x="318" y="420" font-size="16.5" fill="#C2402A" font-weight="700" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Atlanta</text>
+<text x="1322" y="156" font-size="16.5" fill="#C2402A" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Atlanta</text>
+<polyline points="340 678 660 678 980 238 1300 590" fill="none" stroke="#23378C" stroke-width="3.6"/>
+<circle cx="340" cy="678" r="6" fill="#23378C"/>
+<circle cx="660" cy="678" r="6" fill="#23378C"/>
+<circle cx="980" cy="238" r="6" fill="#23378C"/>
+<circle cx="1300" cy="590" r="6" fill="#23378C"/>
+<text x="318" y="684" font-size="16.5" fill="#23378C" font-weight="700" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Inglewood</text>
+<text x="1322" y="596" font-size="16.5" fill="#23378C" font-weight="700" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Inglewood</text>
+<polyline points="340 238 660 238 980 502 1300 414" fill="none" stroke="#8C887F" stroke-width="2.0"/>
+<circle cx="340" cy="238" r="4.5" fill="#8C887F"/>
+<circle cx="660" cy="238" r="4.5" fill="#8C887F"/>
+<circle cx="980" cy="502" r="4.5" fill="#8C887F"/>
+<circle cx="1300" cy="414" r="4.5" fill="#8C887F"/>
+<text x="318" y="244" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Glendale</text>
+<text x="1322" y="420" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Glendale</text>
+<polyline points="340 326 660 326 980 326 1300 502" fill="none" stroke="#8C887F" stroke-width="2.0"/>
+<circle cx="340" cy="326" r="4.5" fill="#8C887F"/>
+<circle cx="660" cy="326" r="4.5" fill="#8C887F"/>
+<circle cx="980" cy="326" r="4.5" fill="#8C887F"/>
+<circle cx="1300" cy="502" r="4.5" fill="#8C887F"/>
+<text x="318" y="332" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">New Orleans</text>
+<text x="1322" y="508" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">New Orleans</text>
+<polyline points="340 502 660 502 980 590 1300 326" fill="none" stroke="#8C887F" stroke-width="2.0"/>
+<circle cx="340" cy="502" r="4.5" fill="#8C887F"/>
+<circle cx="660" cy="502" r="4.5" fill="#8C887F"/>
+<circle cx="980" cy="590" r="4.5" fill="#8C887F"/>
+<circle cx="1300" cy="326" r="4.5" fill="#8C887F"/>
+<text x="318" y="508" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Charlotte</text>
+<text x="1322" y="332" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Charlotte</text>
+<polyline points="340 590 660 590 980 678 1300 678" fill="none" stroke="#8C887F" stroke-width="2.0"/>
+<circle cx="340" cy="590" r="4.5" fill="#8C887F"/>
+<circle cx="660" cy="590" r="4.5" fill="#8C887F"/>
+<circle cx="980" cy="678" r="4.5" fill="#8C887F"/>
+<circle cx="1300" cy="678" r="4.5" fill="#8C887F"/>
+<text x="318" y="596" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="end" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Kansas City</text>
+<text x="1322" y="684" font-size="16.5" fill="#8C887F" font-weight="400" text-anchor="start" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Kansas City</text>
+<text x="710" y="770" font-size="21" fill="#111111" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Same cities. Same data. Same model.</text>
+<text x="710" y="798" font-size="21" fill="#6B2D8C" font-weight="700" text-anchor="middle" font-family="Helvetica Neue, Inter, Arial, Helvetica, sans-serif">Only the weights were changed.</text>
+</svg>

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   retro.css — 老版 / Retro era（1995）
+   规则：不做任何装饰。浏览器默认样式就是设计。
+   这里没有地铁：没有线路图、没有缩略图、没有条形图、没有站点编号，
+   连字体也换回最普通的衬线体。只有标题、段落、链接、横线和列表。
+   仅在 [data-era="retro"] 下生效。老版不支持深色模式。
+   ========================================================================== */
+
+[data-era="retro"] { color-scheme: light; }
+
+[data-era="retro"] body {
+  background: #FFFFFF;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: auto;
+  padding: 8px;
+}
+
+/* 新版的界面整体不存在 */
+[data-era="retro"] #topbar,
+[data-era="retro"] #stage,
+[data-era="retro"] #minimap,
+[data-era="retro"] #content,
+[data-era="retro"] #homecard,
+[data-era="retro"] #hint,
+[data-era="retro"] .hint-dot,
+[data-era="retro"] #tip { display: none !important; }
+
+[data-era="retro"] #retro { display: block; max-width: 46em; }
+
+/* ---------- 浏览器默认排版 ---------- */
+[data-era="retro"] h1 { font-size: 2em;    margin: .67em 0; font-weight: bold; }
+[data-era="retro"] h2 { font-size: 1.5em;  margin: .83em 0; font-weight: bold; }
+[data-era="retro"] h3 { font-size: 1.17em; margin: 1em 0;   font-weight: bold; }
+[data-era="retro"] p  { margin: 1em 0; }
+[data-era="retro"] hr { border: 0; border-top: 1px solid #000; margin: 1em 0; }
+
+[data-era="retro"] a          { color: #0000EE; text-decoration: underline; }
+[data-era="retro"] a:visited  { color: #551A8B; }
+[data-era="retro"] a:active   { color: #EE0000; }
+
+[data-era="retro"] ul { list-style: disc;    margin: 1em 0; padding-left: 40px; }
+[data-era="retro"] ol { list-style: decimal; margin: 1em 0; padding-left: 40px; }
+[data-era="retro"] li { display: list-item; margin: .2em 0; }
+
+[data-era="retro"] img { border: 0; max-width: 480px; height: auto; display: block; margin: .5em 0; }
+
+[data-era="retro"] table { border-collapse: collapse; margin: 1em 0; }
+[data-era="retro"] th,
+[data-era="retro"] td { border: 1px solid #000; padding: 2px 6px; text-align: left; vertical-align: top; }
+[data-era="retro"] th { font-weight: bold; }
+
+[data-era="retro"] blockquote { margin: 1em 40px; }
+[data-era="retro"] cite { font-style: italic; }
+
+[data-era="retro"] button {
+  font-family: inherit; font-size: inherit;
+  color: #0000EE; text-decoration: underline;
+  background: none; border: 0; padding: 0; cursor: pointer;
+}
+[data-era="retro"] .retro-small { font-size: .85em; }
+[data-era="retro"] .retro-sep { margin: 0 .4em; }
+
+/* ---------- 把新版所有语义类的装饰清零 ----------
+   同一份内容数据，两套渲染：这里让它们退回成普通的块级元素。 */
+[data-era="retro"] .blk,
+[data-era="retro"] .blk-heading,
+[data-era="retro"] .blk-text,
+[data-era="retro"] .blk-quote,
+[data-era="retro"] .blk-list,
+[data-era="retro"] .blk-video,
+[data-era="retro"] .blk-gallery,
+[data-era="retro"] .gal,
+[data-era="retro"] .gal__item,
+[data-era="retro"] .tl,
+[data-era="retro"] .tl__year,
+[data-era="retro"] .tl__ylabel,
+[data-era="retro"] .tl__items,
+[data-era="retro"] .tl__item,
+[data-era="retro"] .tl__row,
+[data-era="retro"] .tl__desc,
+[data-era="retro"] .lnks,
+[data-era="retro"] .lnk,
+[data-era="retro"] .post,
+[data-era="retro"] .post__head,
+[data-era="retro"] .post__meta,
+[data-era="retro"] .post__title,
+[data-era="retro"] .post__sum,
+[data-era="retro"] .post__tags,
+[data-era="retro"] .post__body,
+[data-era="retro"] .vbox,
+[data-era="retro"] .blk-split,
+[data-era="retro"] .split__col,
+[data-era="retro"] .blk-image,
+[data-era="retro"] .img__box,
+[data-era="retro"] .blk-steps,
+[data-era="retro"] .stp-line,
+[data-era="retro"] .stp,
+[data-era="retro"] .stp__body,
+[data-era="retro"] .stp__media,
+[data-era="retro"] .stp__say,
+[data-era="retro"] .stp__label,
+[data-era="retro"] .stp__text {
+  all: unset;
+  display: block;
+}
+
+[data-era="retro"] .tl__title,
+[data-era="retro"] .tl__date,
+[data-era="retro"] .tl__badge,
+[data-era="retro"] .post__date,
+[data-era="retro"] .post__lang,
+[data-era="retro"] .lnk__label,
+[data-era="retro"] .lnk__note,
+[data-era="retro"] .tag { all: unset; display: inline; }
+
+[data-era="retro"] .blk-heading   { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+[data-era="retro"] .blk-text p    { margin: 1em 0; }
+[data-era="retro"] .blk-quote     { margin: 1em 40px; }
+[data-era="retro"] .blk-list      { list-style: disc; margin: 1em 0; padding-left: 40px; }
+[data-era="retro"] .tl__ylabel    { font-weight: bold; margin-top: 1em; }
+[data-era="retro"] .tl__title     { font-weight: bold; }
+[data-era="retro"] .tl__date::before,
+[data-era="retro"] .tl__badge::before { content: " — "; }
+[data-era="retro"] .tl__item      { margin: .4em 0 .4em 40px; }
+[data-era="retro"] .tl__desc      { margin: .2em 0 .2em 0; }
+[data-era="retro"] .lnk           { color: #0000EE; text-decoration: underline; margin: .3em 0; }
+[data-era="retro"] .lnk:visited   { color: #551A8B; }
+[data-era="retro"] .lnk__note::before { content: " — "; }
+[data-era="retro"] .post          { margin: 1.5em 0; }
+[data-era="retro"] .post__title   { font-size: 1.17em; font-weight: bold; margin: .3em 0; }
+[data-era="retro"] .post__lang::before { content: " ["; }
+[data-era="retro"] .post__lang::after  { content: "] "; }
+[data-era="retro"] .post__body    { display: block; }   /* 老版不折叠，全部摊开 */
+[data-era="retro"] .post__tags    { margin: .3em 0; }
+[data-era="retro"] .tag--link { color: #0000EE; text-decoration: underline; cursor: pointer; margin-right: .8em; }
+[data-era="retro"] .tag--link::before { content: "#"; opacity: 1; margin: 0; }
+[data-era="retro"] .gal__item figcaption { display: block; font-size: .85em; }
+
+/* 分栏在老版里摊回单列，过程条退回成一串带编号的段落。
+   pic() 写在 <img> 上的 aspect-ratio / object-fit 是新版排版用的，
+   这里一并清掉，图按原始比例显示。                              */
+[data-era="retro"] .stp-line { list-style: none; }
+[data-era="retro"] .stp { margin: 1.2em 0; }
+[data-era="retro"] .stp__no { all: unset; display: inline; font-weight: bold; }
+[data-era="retro"] .stp__no::after { content: ". "; }
+[data-era="retro"] .stp__label { display: inline; font-weight: bold; }
+[data-era="retro"] .stp__text { margin: .3em 0; }
+[data-era="retro"] img { aspect-ratio: auto !important; object-fit: fill !important; }
+
+/* 固定尺寸的图：框贴住图，并清掉 pic() 写在行内、给 contain 留的 letterbox 底色 */
+[data-era="retro"] .img__box {
+  width: fit-content;
+  max-width: 100%;
+  background: none !important;
+  padding: 0 !important;
+}
+
+/* 轨道、站点方块、缺图提示都是绝对定位的伪元素。all: unset 够不着伪元素，
+   而它一旦没了 position: relative 的祖先就会跑到整页的左上角去，
+   所以这里必须显式关掉。                                          */
+[data-era="retro"] .stp::before,
+[data-era="retro"] .stp::after,
+[data-era="retro"] .img__box.is-missing::after,
+[data-era="retro"] .vbox.is-missing::after { content: none; }
+[data-era="retro"] .img__box.is-missing,
+[data-era="retro"] .vbox.is-missing { min-height: 0; border: 0; }
+[data-era="retro"] .img__box.is-missing img { opacity: 1; }
+[data-era="retro"] .blk-video iframe,
+[data-era="retro"] .blk-video video { position: static; width: 480px; max-width: 100%; height: 270px; }
+[data-era="retro"] .meta { border-collapse: collapse; display: table; }
+
+/* 图纸在老版里就是一张普通的图 + 一个下载链接 */
+[data-era="retro"] .blk-drawio,
+[data-era="retro"] .dio__box { all: unset; display: block; }
+[data-era="retro"] .dio__poster { display: block; max-width: 480px; margin: .5em 0; }
+[data-era="retro"] .dio__msg { display: block; margin: 1em 0; font-size: .85em; }
+[data-era="retro"] .dio__box.has-poster .dio__msg { display: none; }
