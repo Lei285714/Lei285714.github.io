@@ -52,7 +52,7 @@ defineStation({
       [ { type: 'text', text: {
           zh: '石埻子吧是百度贴吧（类似于Reddit）上的一个吧。名字里的「埻」是错别字。\n\n' +
               '吧里的人做的事很简单：在街上走，看见一个石墩子，拍下来，起个名，发上去。\n\n' +
-              '这个项目的起点没有什么高尚的部分，只是想让这些可爱的东西出现在我每天都会看的地方。',
+              '这个项目的起点没有什么高尚的，只是想让这些可爱的东西出现在我每天都会看的地方。',
           en: 'Shidunzi Ba is a forum on Baidu Tieba (something like Reddit). One character in its name is a typo.\n\n' +
               'What members do is simple: walk a street, spot a bollard, photograph it, name it, post it.\n\n' +
               'Nothing noble about where this started. I only wanted these lovable objects in a place I look at every day.' } } ]
@@ -89,10 +89,10 @@ defineStation({
                                 en: 'Written, Not One Line Took Effect' } },
     { type: 'text', text: {
       zh: '配色表写完，保存，重启。代码块里的颜色一个都没变。\n\n' +
-          '不是写错了，是 Typora 的编辑器用了一套默认配色。这种 bug 不报错：规则确实在样式表里，只是从来没有被应用过。\n\n' +
+          '不是写错了，是 Typora 的编辑器用了一套默认配色。这种 bug 不报错：规则原来从来没有被应用过……\n\n' +
           '最后的做法是加上双前缀，<code>.cm-s-inner</code> 和 <code>.cm-s-typora-default</code> 各写一遍。',
       en: 'Palette written, saved, restarted. Not one color in the code blocks had changed.\n\n' +
-          'Nothing was written wrong — Typora’s editor carries its own default scheme. This kind of bug fails silently: the rules were in the stylesheet, never applied.\n\n' +
+          'Nothing was written wrong; Typora’s editor used a set of default colors. This kind of bug throws no error: the rules had never been applied in the first place.\n\n' +
           'The fix was double-prefixing — everything written once under <code>.cm-s-inner</code> and once under <code>.cm-s-typora-default</code>.'
     } },
     { type: 'image', width: 'wide', src: 'media/images/shidunzi/highlight-before-after.png',
@@ -130,8 +130,8 @@ defineStation({
     { type: 'heading', text: { zh: '光标落在哪里，墩子就出现在哪里',
                                 en: 'The Bollard Follows the Cursor' } },
     { type: 'text', text: {
-      zh: '这一节全部是小东西，加起来大概占了整个样式表的三分之一。',
-      en: 'Everything here is small; together, about a third of the stylesheet.'
+      zh: '这一节全部是小细节，但加起来大概占了整个样式表的三分之一。',
+      en: 'All small details, but together they take up about a third of the stylesheet.'
     } },
     { type: 'gallery', cols: 2, ratio: '4/3', fit: 'contain', bg: 'var(--c-bg-2)', images: [
       { src: 'media/images/shidunzi/heading-edit.png',
@@ -148,10 +148,10 @@ defineStation({
     /* ── 七、局限 ─────────────────────────────────────────── */
     { type: 'heading', text: { zh: '局限', en: 'Limitations' } },
     { type: 'list', items: [
-      { zh: '<code>::-webkit-scrollbar</code> 是非标准前缀，只在 Chromium 内核的 Typora 上成立。换一个渲染引擎，石像就不在了。',
-        en: '<code>::-webkit-scrollbar</code> is a nonstandard prefix; it holds only on Chromium-based Typora. Change engines and the statue is gone.' },
-      { zh: '为了放下石像，主滚动条轨道宽 40px，是正常滚动条的五倍。这是一个我知道并且接受的代价。',
-        en: 'To seat the statue, the scrollbar track is 40 px — five times normal. A cost I know and accept.' },
+      { zh: '<code>::-webkit-scrollbar</code> 是非标准前缀，只在 Chromium 内核的 Typora 上成立。如果后续换一个渲染引擎，石像就不在了。',
+        en: '<code>::-webkit-scrollbar</code> is a nonstandard prefix; it holds only on Chromium-based Typora. If the renderer changes later, the statue is gone.' },
+      { zh: '为了放下石像，主滚动条轨道宽 40px，是正常滚动条的五倍。',
+        en: 'To seat the statue, the scrollbar track is 40 px — five times normal.' },
       { zh: '十四张图片素材来自石埻子吧网友的发帖，著作权属于原作者，我未取得授权。仓库的 README 与 LICENSE 里已经写明它们不在 MIT 范围内，并留了撤下的联系方式。',
         en: 'The fourteen images come from members’ forum posts; copyright stays with their authors, and I never obtained permission. The README and LICENSE place them outside the MIT grant, with contact information for takedown.' },
     ] },

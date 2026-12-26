@@ -7,6 +7,7 @@
   'use strict';
   var S = w.Site, D = document;
   var travelling = false;
+  var resizeQueued = false, resizeTimer = null;
 
   /* ---------------- 文档属性 ---------------- */
   function syncDoc() {
@@ -20,7 +21,10 @@
 
   /* ---------------- 顶栏 ---------------- */
   function buildTopbar() {
-    var chips = S.lineIds().map(function (lid) {
+    /* 分支线不是主轴，不出现在顶栏，也不占数字键 */
+    var chips = S.lineIds().filter(function (lid) {
+      return S.line(lid).kind !== 'branch';
+    }).map(function (lid) {
       var L = S.line(lid);
       return '<button class="chip" data-line="' + lid + '" style="color:' + L.color + '">' +
         '<span class="chip__swatch"></span>' +
@@ -56,14 +60,26 @@
   /* 顶栏该收起还是展开。镜头补间每帧读它，把 --bar-shift 从当前值补到这里，
      所以顶栏是跟着镜头一起走的，不是自己另跑一条 300ms 的过渡。      */
   S.targetBarShift = function () {
-    var L = (S.state.view === 'line' && S.state.line) ? S.line(S.state.line) : null;
+    if (S.state.view !== 'line') return 0;
+    var focus = S.focusLine();
+    if (focus && S.line(focus).kind === 'branch') return 1;
+    var L = S.state.line && S.line(S.state.line);
     return (L && L.hideTopbar && canHover()) ? 1 : 0;
+  };
+  /* 分支线聚焦时，顶栏让出的空间并进地图条带；其它视图不需要 */
+  S.targetStripHold = function () {
+    if (S.state.view !== 'line') return 0;
+    var focus = S.focusLine();
+    return (focus && S.line(focus).kind === 'branch') ? 1 : 0;
   };
   function syncBarAuto(instant) {
     var on = S.targetBarShift() === 1;
     D.body.classList.toggle('bar-auto', on);
-    if (!on) { clearTimeout(barTimer); stopWatch(); D.body.classList.remove('bar-peek'); }
-    if (instant && S.setBarShift) S.setBarShift(on ? 1 : 0);
+    clearTimeout(barTimer); stopWatch(); D.body.classList.remove('bar-peek');
+    if (instant && S.setBarShift) {
+      S.setBarShift(on ? 1 : 0);
+      if (S.setStripHold) S.setStripHold(S.targetStripHold());
+    }
   }
   function barH() {
     return parseFloat(w.getComputedStyle(D.documentElement).getPropertyValue('--bar-h')) || 60;
@@ -87,10 +103,10 @@
       }, 240);
     }, 420);
   }
-  function peekOn() {
+  function peekOn(watch) {
     clearTimeout(barTimer);
     D.body.classList.add('bar-peek');
-    startWatch();
+    if (watch !== false) startWatch();
   }
   function peekOff(delay) {
     clearTimeout(barTimer);
@@ -100,6 +116,11 @@
 
   function initBarPeek() {
     var SHOW = 24;                 /* 鼠标进到离顶端这么近就弹出 */
+    var swallowClick = false, swallowTimer = null;
+    function clearSwallow() {
+      swallowClick = false;
+      clearTimeout(swallowTimer); swallowTimer = null;
+    }
     D.addEventListener('pointermove', function (e) {
       if (!D.body.classList.contains('bar-auto')) return;
       if (D.body.classList.contains('cam-busy')) return;   /* 转场中交给镜头 */
@@ -109,6 +130,37 @@
       if (e.clientY <= (open ? barH() + 8 : SHOW)) peekOn();
       else peekOff(180);
     });
+    /* 触屏没有悬停：点一下离顶端 24px 以内的区域只负责唤出顶栏，
+       这一次点按不再落到下面的缩略图或站点上；点别处收起。 */
+    D.addEventListener('pointerdown', function (e) {
+      if (!D.body.classList.contains('bar-auto')) return;
+      if (e.pointerType && e.pointerType !== 'touch') return;
+      if (D.body.classList.contains('bar-peek')) {
+        clearSwallow();
+        if (!(e.target && e.target.closest && e.target.closest('#topbar'))) peekOff(0);
+        return;
+      }
+      if (e.clientY <= SHOW) {
+        clearSwallow();
+        swallowClick = true;
+        peekOn(false);
+        e.stopPropagation();
+      }
+    }, true);
+    D.addEventListener('pointerup', function () {
+      if (!swallowClick) return;
+      clearTimeout(swallowTimer);
+      swallowTimer = setTimeout(clearSwallow, 600);
+    }, true);
+    D.addEventListener('pointercancel', clearSwallow, true);
+    D.addEventListener('click', function (e) {
+      if (!swallowClick) return;
+      clearSwallow();
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    }, true);
+
     /* 光标从顶栏移开就收起。这一条不能只靠 pointermove：
        内容里如果有跨源 iframe（视频、图纸），光标一进去父页面就
        收不到任何 pointermove 了，顶栏会永远挂着。pointerleave 是
@@ -130,12 +182,20 @@
     D.documentElement.addEventListener('mouseleave', function () {
       if (D.body.classList.contains('bar-auto')) peekOff(0);
     });
-    /* 键盘 Tab 进顶栏时也要弹出来，否则聚焦在看不见的地方 */
+    /* 键盘 Tab 进顶栏时也要弹出来，否则聚焦在看不见的地方；离开顶栏就收回 */
     D.addEventListener('focusin', function (e) {
+      if (!D.body.classList.contains('bar-auto')) return;
       if (e.target.closest && e.target.closest('#topbar')) {
         clearTimeout(barTimer);
         D.body.classList.add('bar-peek');
       }
+    });
+    D.addEventListener('focusout', function (e) {
+      if (!D.body.classList.contains('bar-auto')) return;
+      if (!(e.target && e.target.closest && e.target.closest('#topbar'))) return;
+      var to = e.relatedTarget;
+      if (to && to.closest && to.closest('#topbar')) return;
+      peekOff(0);
     });
     w.addEventListener('blur', function () { D.body.classList.remove('bar-peek'); });
   }
@@ -372,7 +432,7 @@
   }
 
   function retroIndex() {
-    return S.corridorLines().map(function (lid) {
+    return S.railLines().map(function (lid) {
       var items = S.line(lid).stops.map(function (id) {
         return '<li><a href="#/' + lid + '/' + id + '">' + S.esc(S.titleOf(id)) + '</a></li>';
       }).join('');
@@ -434,7 +494,7 @@
 
   function renderRetro() {
     var cfg = S.config;
-    var spurs = S.lineIds().filter(function (l) { return S.line(l).kind !== 'corridor'; });
+    var spurs = S.lineIds().filter(function (l) { return S.line(l).kind === 'spur'; });
     var nav = '<p>' + spurs.map(function (l) {
       return '<a href="#/' + l + '">' + S.esc(S.retroLabelOf(l)) + '</a>';
     }).join('<span class="retro-sep">|</span>') + '</p>';
@@ -531,11 +591,12 @@
       return { view: 'tags', tag: m[1] || null, line: null, project: null, post: null };
     }
     var lid = m[0];
-    if (!S.config.lines[lid]) return HOME;
-    var stops = S.line(lid).stops;
+    var line = S.line(lid);
+    if (!line || line.broken) return HOME;
+    var stops = line.stops || [];
     /* 线路本身（不带站点）：作品集线给封面，其它线落到第一站 */
     if (!m[1]) {
-      if (S.line(lid).featureLayout) {
+      if (line.featureLayout) {
         return { view: 'cover', line: lid, project: null, post: null, tag: null };
       }
       return { view: 'line', line: lid, project: stops[0], post: null, tag: null };
@@ -556,6 +617,10 @@
   function route(initial) {
     var next = parseHash();
     var prev = S.state;
+    clearTimeout(resizeTimer); resizeTimer = null;
+    resizeQueued = false;
+    if (S.camCancel) S.camCancel();
+    endTravel();
 
     if (S.era === 'retro') {
       if (next.view === 'cover') {
@@ -583,8 +648,9 @@
       var anchor = firstStopOf(next.line);
       S.state = next;
       D.body.setAttribute('data-view', 'cover');
-      S.setCurrentLine(next.line);
-      S.markActive(anchor, next.line);
+      var covFocus = S.focusLine() || next.line;
+      S.setCurrentLine(covFocus);
+      S.markActive(anchor, covFocus);
       S.updateMinimap();
       syncToggles(); syncBarAuto();
       clearPage();
@@ -627,7 +693,8 @@
     var sameLineView = (prev.view === 'line' || prev.view === 'cover');
     S.state = next;
     D.body.setAttribute('data-view', 'line');
-    S.setCurrentLine(next.line);
+    var focus = S.focusLine() || next.line;
+    S.setCurrentLine(focus);
     S.markActive(next.project, next.line);
     S.updateMinimap();
     syncToggles(); syncBarAuto();
@@ -725,7 +792,7 @@
       if (a === 'era') {
         if (S.hideTip) S.hideTip();
         S.era = S.era === 'modern' ? 'retro' : 'modern'; S.savePrefs(); syncDoc(); syncToggles();
-        if (S.era === 'retro') renderRetro();
+        if (S.era === 'retro') { hidePortCover(); route(true); }
         else { relabelTopbar(); S.refreshMapText(); route(true); }
         return;
       }
@@ -751,11 +818,19 @@
   }
 
   /* ---------------- 启动 ---------------- */
+  function flushResize() {
+    if (!resizeQueued) return;
+    resizeQueued = false;
+    if (S.era === 'retro' || travelling) return;
+    if (S.state.view === 'line' || S.state.view === 'home') S.resnap();
+  }
+
   function init() {
     if (!S.config) { console.error('缺少 content/_config.js'); return; }
     S.prepare();
     S.loadPrefs();
     S.state = { view: 'home', line: null, project: null, post: null, tag: null };
+    S.onCamSettled = flushResize;
     syncDoc();
     buildTopbar();
     S.buildMap();
@@ -775,10 +850,24 @@
     w.addEventListener('hashchange', function () { route(false); });
     w.addEventListener('keydown', keys);
 
-    var rt;
     w.addEventListener('resize', function () {
-      clearTimeout(rt);
-      rt = setTimeout(function () { if (S.era !== 'retro' && !travelling) S.resnap(); }, 150);
+      clearTimeout(resizeTimer); resizeTimer = null;
+      if (S.era === 'retro') return;
+      if (travelling || D.body.classList.contains('cam-busy')) {
+        resizeQueued = true;
+        return;
+      }
+      var focus = S.focusLine ? S.focusLine() : null;
+      var branchView = S.state.view === 'line' && focus &&
+        S.line(focus) && S.line(focus).kind === 'branch';
+      /* 分支视图直接按当前对准点重排，不等防抖，拖动窗口时也不会用旧镜头算位置 */
+      if (branchView) { resizeQueued = false; S.resnap(); return; }
+      resizeTimer = setTimeout(function () {
+        if (S.era !== 'retro' && !travelling && !D.body.classList.contains('cam-busy')) {
+          resizeQueued = false;
+          S.resnap();
+        }
+      }, 150);
     });
 
     var mq = w.matchMedia && w.matchMedia('(prefers-color-scheme: dark)');

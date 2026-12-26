@@ -45,10 +45,10 @@ defineStation({
     { type: 'heading', text: { zh: '唯一一道别人出给我的题',
                                 en: 'The Only Problem Set by Someone Else' } },
     { type: 'text', text: {
-      zh: '这条线上的其他项目，问题都是自己找的：一个路口、一座车库、一道咨询室的门、路边的一个墩子。这个不是。它是 2025 年 HiMCM 的 B 题：为 2029 年的超级碗选一座举办城市，以环境可持续性为评判标准。\n\n' +
-          '正因题目是给定的，有一件事被暴露了出来：题目要求选「最好」的城市，但什么才是最好这件事得我们自己决定三次。',
-      en: 'Every other project on this line found its own problem: a junction, a garage, a counseling-room door, a roadside bollard. This one did not. It is HiMCM 2025 Problem B: choose a host city for the 2029 Super Bowl, on environmental sustainability alone.\n\n' +
-          'Because the problem was given, one thing surfaced: it asks for the “best” city, and what counts as best was ours to decide — three times.'
+      zh: '这条线上的其他项目，问题都是在生活中遇到的：一个路口、一座车库、一道咨询室的门、路边的一个墩子。这个不是。它是 2025 年 HiMCM 的 B 题：为 2029 年的超级碗选一座举办城市，以环境可持续性为评判标准。\n\n' +
+          '正因题目是给定的，有一件事被暴露了出来：题目要求选「最好」的城市，但什么才是最好？',
+      en: 'Every other project on this line runs into its problem in daily life: a junction, a garage, a counseling-room door, a roadside bollard. This one did not. It is HiMCM 2025 Problem B: choose a host city for the 2029 Super Bowl, on environmental sustainability alone.\n\n' +
+          'Because the problem was given, one thing surfaced: it asks for the “best” city, but what counts as best?'
     } },
 
     /* ── 二、量什么 ───────────────────────────────────────── */
@@ -80,9 +80,9 @@ defineStation({
     { type: 'heading', text: { zh: '第三次决定：未来会怎样',
                                 en: 'Decision Three: What the Future Holds' } },
     { type: 'text', text: {
-      zh: '比赛在 2029 年办，我们手里的数据是 2019 到 2025 年的。要用今天的数字给四年后的事打分，中间必须补一段预测。\n\n' +
+      zh: '比赛在 2029 年办，我们手里的数据是 2019 到 2025 年的，补一段预测才能用今天的数字给四年后的事打分。\n\n' +
           '我们用的是 GM(1,1) 灰色预测，它适合样本少、序列短的情况。',
-          en: 'The game is in 2029; our data runs to 2025. To score four years out with today’s numbers, forecasting must fill the middle.\n\n' +
+          en: 'The game is in 2029; our data runs from 2019 to 2025. Only by adding a forecast can today’s numbers score an event four years out.\n\n' +
           'We used GM(1,1) gray forecasting, which suits small samples and short series.'
     } },
     { type: 'image', width: 'bleed', src: 'media/images/himcm/forecast-3d.png',
@@ -95,10 +95,10 @@ defineStation({
                                 en: 'The Answer the Model Gives' } },
     { type: 'text', text: {
       zh: '拉斯维加斯，综合得分 0.743，领先第二名接近两成。\n\n' +
-          '它的优势正好压在权重最高的两支上。能源上预测的场馆总能耗是所有候选里最低的，碳排放上相对减排量是第二名的两倍多。\n\n' +
+          '它的优势正好在权重最高的部分上。能源上预测的场馆总能耗是所有候选里最低的，碳排放上相对减排量是第二名的两倍多。\n\n' +
           '格伦代尔第二，强在节能率；新奥尔良第三，强在厨余回收和水资源。从未办过超级碗的城市里，夏洛特排第五，以 0.032 的差距压过堪萨斯城。',
       en: 'Las Vegas, overall score 0.743, leading the runner-up by nearly twenty percent.\n\n' +
-          'Its edge sits on the two most heavily weighted branches: the lowest projected venue energy use of any candidate, and relative emission reduction more than double second place.\n\n' +
+          'Its edge lands precisely on the most heavily weighted parts: the lowest projected venue energy use of any candidate, and relative emission reduction more than double second place.\n\n' +
           'Glendale comes second, strong on energy savings; New Orleans third, on food-waste recycling and water. Among never-host cities, Charlotte ranks fifth, ahead of Kansas City by 0.032.'
     } },
     { type: 'image', width: 'bleed', src: 'media/images/himcm/city-matrix.svg',
@@ -110,10 +110,10 @@ defineStation({
     { type: 'heading', text: { zh: '然后我们把权重换了一套',
                                 en: 'Then We Swapped the Weights' } },
     { type: 'text', text: {
-      zh: '我们设了三个情景。绿色能源优先，把权重进一步压向能源和碳；资源节约优先，把权重大幅移到水和废弃物；场馆运营优先，大类权重不动，但在每一类内部都倒向绝对消耗量。\n\n' +
+      zh: '我们假设了三个情景。绿色能源优先，把权重进一步压向能源和碳；资源节约优先，把权重大幅移到水和废弃物；场馆运营优先，大类权重不动，但在每一类内部都倒向绝对消耗量。\n\n' +
           '结果就是这页最开始的那张图。排名变动很大。\n\n' +
           '第四问把模型扩展到世界杯，我们用的是 2002 年的日韩，二十座城市，指标加到十八项。同一件事又发生了一次。',
-      en: 'We set three scenarios. Green-energy-first pushes weights onto energy and carbon; resource-conservation-first onto water and waste; venue-operations-first keeps the category weights but tips each category toward absolute consumption.\n\n' +
+      en: 'We assumed three scenarios. Green-energy-first pushes weights onto energy and carbon; resource-conservation-first onto water and waste; venue-operations-first keeps the category weights but tips each category toward absolute consumption.\n\n' +
           'The result is the figure at the top of this page. The rankings moved a great deal.\n\n' +
           'The fourth question extends the model to the World Cup: Japan–South Korea 2002, twenty cities, eighteen indicators. The same thing happened again.'
     } },
@@ -134,12 +134,12 @@ defineStation({
     { type: 'heading', text: { zh: '这道题真正教我的',
                                 en: 'What This Problem Taught Me' } },
     { type: 'text', text: {
-      zh: '我们做敏感性分析是想证明模型稳健，结果它证明的是相反的东西。\n\n' +
-          '但这不是问题。三个情景是三种立场。绿色能源优先的标准背后是一个关心环境问题的人；资源节约优先的背后是一个操心本地资源的市政管理者。他们谁都没错，只是在乎的东西不一样。模型没有替他们做决定，模型只是把每个人的立场算完了摆出来。\n\n' +
-          '做这道题之前，我以为建模是在找答案。做完之后我知道，建模是把「你在乎什么」翻译成一组数，再让这组数替你回答。真正的决定发生在填判断矩阵的那个下午，不在跑分的那一步。',
-      en: 'We ran the sensitivity analysis to prove the model was robust. It proved the opposite.\n\n' +
-          'That is not a flaw. The three scenarios are three standpoints: behind green-energy-first, someone who cares about the environment; behind resource-conservation-first, a city administrator worrying over local resources. Neither is wrong — they care about different things. The model did not decide for them; it worked out each standpoint and laid the results side by side.\n\n' +
-          'Before, I thought modeling was a search for the answer. After, I knew: it translates “what you care about” into numbers, and lets the numbers answer for you. The real decision happened the afternoon we filled in the judgment matrices, not when the scores were run.'
+      zh: '我们做敏感性分析是想证明模型稳健，结果证明的是相反的东西。\n\n' +
+          '但这不是问题。三个情景是三种立场。绿色能源优先的标准背后是一个关心环境问题的人；资源节约优先的背后是一个操心本地资源的市政管理者。我们的模型成功展现了每一方的立场。\n\n' +
+          '做这道题之前，我以为建模是在找答案。做完之后我知道，建模是把「你在乎什么」翻译成数字，再让这组数替你回答。真正的决定发生在填判断矩阵的那个下午，不在跑分的那一步。',
+      en: 'We ran the sensitivity analysis to prove the model was robust. The result proved the opposite.\n\n' +
+          'That is not a flaw. The three scenarios are three standpoints: behind green-energy-first, someone who cares about the environment; behind resource-conservation-first, a city administrator worrying over local resources. Our model succeeded in presenting each side’s standpoint.\n\n' +
+          'Before, I thought modeling was a search for the answer. After, I knew: modeling translates “what you care about” into numbers, and lets the numbers answer for you. The real decision happened the afternoon we filled in the judgment matrices, not when the scores were run.'
     } },
 
     /* ── 八、局限 ─────────────────────────────────────────── */

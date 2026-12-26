@@ -23,7 +23,7 @@ defineStation({
     { type: 'heading', text: { zh: '在比什么', en: 'What the game is' } },
     { type: 'text', text: {
       zh: '给一张街景图，判断真实地理位置。胜负写在细节上，一截路缘石、一种树冠，或者那块蓝底白字的路牌。\n\n' +
-          '电线杆上的字、道路划线的类型，常常一看就忘了时间。',
+          '电线杆上的字、道路划线的类型，常常一玩就忘了时间。',
       en: 'One street-view photo. Guess the real location. The game is won in the details — a curb stone, a tree canopy, or that blue-and-white road sign.\n\n' +
           'Lettering on a utility pole, the type of road paint. Easy to lose an hour.' } },
 
@@ -34,7 +34,7 @@ defineStation({
           en: 'Daily Challenge, China mode. 22,297 points, rank 20 of 1,874.' } },
       { src: 'media/images/tuxun/guess-11m.png',
         caption: {
-          zh: '一回合差 11 m，第一次单回合满分。',
+          zh: '这一回合只差 11 m，第一次单回合满分。',
           en: 'One round off by 11 m. My first perfect round.' } }
     ] },
 

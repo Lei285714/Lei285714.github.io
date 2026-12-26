@@ -19,6 +19,7 @@
   --track-w: 15px;          /* 地铁线宽 */
   --bar-h: 60px;            /* 顶栏自身的高度 */
   --bar-shift: 0;           /* 顶栏收起进度 0→1。转场时由镜头补间逐帧驱动 */
+  --strip-hold: 0;          /* 分支聚焦时，把顶栏让出的高度留给地图条带 */
   --topbar-h: calc(var(--bar-h) * (1 - var(--bar-shift)));  /* 它在版面里占的高度 */
   --strip-h: 160px;         /* 线路条形图高度（缩略图是同尺寸正方形） */
 
@@ -42,6 +43,7 @@
   --c-veil: rgba(242,240,235,.82);
 
   --c-academic: #23378C;
+  --c-sair:     #0E7C86;
   --c-express:  #6B2D8C;
   --c-life:     #C2402A;
   --c-about:    #4C4A45;
@@ -57,6 +59,7 @@
   --c-veil: rgba(16,17,19,.84);
 
   --c-academic: #7E92E8;
+  --c-sair:     #58C4CE;
   --c-express:  #BD8CDD;
   --c-life:     #EE7A5E;
   --c-about:    #9A968E;

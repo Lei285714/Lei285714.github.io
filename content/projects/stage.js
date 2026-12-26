@@ -16,13 +16,13 @@ defineStation({
 
     { type: 'heading', text: { zh: '汉密尔顿', en: 'Hamilton' } },
     { type: 'text', text: {
-      zh: '和同学演了《汉密尔顿》的第一首歌。第一次在迎新晚会，第二次在国际班课程发布会。分好角色后排练登台，课余反复磨。\n\n' +
+      zh: '和同学表演了《汉密尔顿》音乐剧的第一首歌。第一次在迎新晚会，第二次在国际班课程发布会。我们分好角色后排练登台，课余反复练习。\n\n' +
           '两场，面向两类完全不同的观众。',
-      en: 'Classmates and I performed the opening number from Hamilton. First at the welcome gala, then at the international-track curriculum launch. We cast it, rehearsed it, went on stage, and kept polishing it outside of class.\n\n' +
+      en: 'Classmates and I performed the first song from the musical Hamilton. First at the welcome gala, then at the international-track curriculum launch. We cast it, rehearsed it, went on stage, and kept practicing outside class.\n\n' +
           'Two shows, two very different audiences.' } },
 
     { type: 'text', text: {
-      zh: '站在台上的时刻比想象中短。真正花时间的是排练室里那些不成立的调子。',
-      en: 'The time on stage is shorter than you expect. What actually takes the hours is the rehearsal room, and the phrases that do not yet work.' } }
+      zh: '站在台上的时刻比想象中短。真正花时间的是排练室里的汗水。',
+      en: 'The time on stage is shorter than you expect. What actually takes the time is the sweat in the rehearsal room.' } }
   ]
 });

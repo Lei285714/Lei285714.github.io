@@ -116,10 +116,10 @@ defineStation({
     { type: 'text', text: {
       zh: '<code>veh</code> 是车辆的拥堵指标。<code>ped</code> 是行人的拥堵指标，智能体在训练里会往两个都更小的方向走。\n\n' +
           '关键不在于权重是 0.5。关键在于 <code>ped</code> 这一项存在。\n\n' +
-          '在传统配时里，行人是一个约束，意思是「不许更差」。在这里行人是目标函数的一部分，目标的意思是「要更好」。',
+          '在传统配时里，行人是一个约束，意思是「不许更差」。但是在这里，行人是目标函数的一部分，目标的意思是「要更好」。',
       en: '<code>veh</code> is the vehicles’ congestion index; <code>ped</code> the pedestrians’. In training the agent moves to make both smaller.\n\n' +
           'The point is not that the weights are 0.5 — it is that <code>ped</code> exists at all.\n\n' +
-          'In conventional timing the pedestrian is a constraint: “must not get worse.” Here the pedestrian is part of the objective: “get better.”'
+          'In conventional timing the pedestrian is a constraint: “must not get worse.” But here the pedestrian is part of the objective: “get better.”'
     } },
 
     /* ── 五、智能体 ───────────────────────────────────────── */
@@ -136,8 +136,8 @@ defineStation({
     ] },
     { type: 'image', width: 'bleed', src: 'media/images/crossing/hppo-framework.svg',
       caption: {
-        zh: '上面一圈是在线的应用：环境给状态，智能体给动作，动作回到环境。下面一圈是学习的过程：环境给奖励，奖励进缓冲区，缓冲区攒够了更新策略。',
-        en: 'The upper loop is deployment: environment gives state, agent gives action, action returns to environment. The lower is learning: reward enters a buffer; once full, the policy updates.' } },
+        zh: '上面一圈是在线的应用：环境给状态，智能体给动作，动作回到环境。下面一圈是学习的过程：环境给奖励，奖励进缓冲区，缓冲区够了再更新策略。',
+        en: 'The upper loop is deployment: environment gives state, agent gives action, action returns to environment. The lower is learning: reward enters a buffer; once the buffer is full, the policy updates.' } },
     { type: 'video', width: 'wide', ratio: '16/9',
       video: 'media/video/crossing-sumo.webm',
       caption: { zh: '仿真运行的效果。', en: 'The simulation running.' } },

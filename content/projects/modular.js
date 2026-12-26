@@ -1,4 +1,4 @@
-/* content/projects/modular.js — 学术线：Modular Arithmetic Challenge */
+/* content/projects/modular.js — SAIR比赛线：Modular Arithmetic Challenge */
 defineStation({
   id: 'modular',
   mapLabel: { zh: 'MAC', en: 'MAC' },
@@ -20,11 +20,11 @@ defineStation({
   blocks: [
     { type: 'meta', items: [
       { k: { zh: '主办', en: 'Host' }, v: 'SAIR Foundation' },
-      { k: { zh: '状态', en: 'Status' }, v: { zh: '成绩待出', en: 'Results pending' } },
+      { k: { zh: '状态', en: 'Status' }, v: { zh: '已完赛，最终准确率 99.4%。', en: 'Completed, final accuracy 99.4%.' } },
       { k: { zh: '角色', en: 'Role' }, v: { zh: '独立参赛', en: 'Solo contestant' } },
       { k: { zh: '公开基准', en: 'Public benchmark' }, v: {
-        zh: '98.9%，最高档不低于 90% 的档位数 10，RTX 4090 上 129.7 秒',
-        en: '98.9% overall, 10 tiers at or above 90%, 129.7 s on an RTX 4090'
+        zh: '99.4%，最高档不低于 90% 的档位数 10，RTX 4090 上 129.7 秒',
+        en: '99.4% overall, 10 tiers at or above 90%, 129.7 s on an RTX 4090'
       } }
     ] },
 
@@ -63,7 +63,9 @@ defineStation({
     { type: 'heading', text: { zh: '宽度那条曲线', en: 'The width curve' }, level: 3 },
     { type: 'text', text: {
       zh: '这里踩过最大的坑。状态宽度比素数位长多出来的余量，记作 Δ。同题配对扫一遍，每个宽度 576 题，结果并不平缓。\n\n' +
-          'Δ 等于 1 或 2 时接近崩掉，正确率掉到两成到三成。Δ 等于 3 能用，但链越长越差，最深一档从九成多掉到不足五成。Δ 到 4 以上才稳。同样这批题扔给 v8，每个宽度都不出错，曲线是平的。循环结构和推理代码完全一样，差别只在训练时宽度的分布。'
+          'Δ 等于 1 或 2 时接近崩掉，正确率掉到两成到三成。Δ 等于 3 能用，但链越长越差，最深一档从九成多掉到不足五成。Δ 到 4 以上才稳。同样这批题扔给 v8，每个宽度都不出错，曲线是平的。循环结构和推理代码完全一样，差别只在训练时宽度的分布。',
+      en: 'The biggest trap was here. The headroom beyond the prime’s bit-length is Δ. Sweeping paired trials on the same problems, 576 per width, the curve was not flat.\n\n' +
+          'At Δ = 1 or 2 it nearly collapses, accuracy dropping to twenty or thirty percent. Δ = 3 works, but the longer the chain, the worse it gets, and the deepest tier falls from above ninety percent to under fifty. Δ needs to reach 4 or more to stay stable. The same problems given to v8 show no errors at any width; its curve is flat. The loop structure and inference code are identical; only the distribution of widths during training differs.'
     } },
 
     { type: 'steps',
@@ -112,9 +114,9 @@ defineStation({
     { type: 'heading', text: { zh: '讨论区', en: 'The thread' }, level: 3 },
     { type: 'text', text: {
       zh: 'Zulip 的 general chat 里聚了一小群人在解同一道题。有人把复杂问题化归到只需要判断 0 和 1，方法漂亮，还开源了出来，上限差不多被他拿住。我提过合规性的疑问，也贴过自己的诊断和宽度警告。\n\n' +
-          '有几层楼聊下来，我把准确率又提了大约 10%。以前以为找到 _best 文件就算最优，训练之后还有这一段。讨论区有人夸了我贴的思路，这件事本身比分数有意思。',
+          '有几层楼聊下来，我把准确率又提了大约 10%。以前以为找到 _best 文件就算最优，训练之后还有这一段。',
       en: 'A small group gathered in the general chat on Zulip to work the same problem. One participant reduced a complicated task to judging 0 and 1 alone, a neat method he also open-sourced, which more or less held the ceiling. I asked about compliance along the way and posted my own diagnostics and width warning.\n\n' +
-          'A few threads of discussion later I lifted accuracy by about 10%. I used to think finding the _best file was the optimum. There is this stretch after training as well. Someone in the thread complimented the approach I posted, which is more interesting than the score.'
+          'A few threads of discussion later I lifted accuracy by about 10%. I used to think finding the _best file was the optimum. There is this stretch after training as well.'
     } },
 
     { type: 'heading', text: { zh: '时间轴', en: 'Timeline' } },
@@ -146,8 +148,14 @@ defineStation({
       { year: '2026', date: { zh: '8 月', en: 'Aug' },
         title: { zh: '提交', en: 'Submission' },
         desc: {
-          zh: '权重汤与小素数专家收束进提交件，公开基准 98.9%。成绩待出。',
-          en: 'Model soup and the tiny-prime expert folded into the submission, public benchmark 98.9%. Results pending.'
+          zh: '权重汤与小素数专家收束进提交件，公开基准 98.9%。',
+          en: 'Model soup and the tiny-prime expert folded into the submission; public benchmark 98.9%.'
+        } },
+      { year: '2026',
+        title: { zh: '最终结果', en: 'Final result' },
+        desc: {
+          zh: '最终准确率 99.4%。',
+          en: 'Final accuracy 99.4%.'
         } }
     ] },
 

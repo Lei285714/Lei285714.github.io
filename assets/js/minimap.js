@@ -15,14 +15,18 @@
   var X0 = 47, X1 = 95;        /* 走廊上第一站 / 最后一站 */
   var XEND = 98;
   var SPUR_X = 4, SPUR_GAP = 18;
+  var BRANCH_EXTENT = 20;      /* 分支线在缩略图上最长伸出多少格 */
 
   function rowY(lid) { return CY + (S.line(lid).row || 0) * ROW; }
 
   function schematic() {
     var cor   = S.corridorLines();
-    var spurs = S.lineIds().filter(function (l) { return S.line(l).kind !== 'corridor'; });
+    var branches = S.branchLines();
+    var spurs = S.lineIds().filter(function (l) { return S.line(l).kind === 'spur'; });
     var order = (S.config.corridor && S.config.corridor.order) || [];
     var n = order.length;
+    var orderIndex = {};
+    order.forEach(function (e, i) { orderIndex[e.id] = i; });
 
     function slotX(i) { return n < 2 ? (X0 + X1) / 2 : X0 + i * (X1 - X0) / (n - 1); }
 
@@ -45,7 +49,8 @@
         ? 'M' + CX + ' ' + CY + ' L' + SPUR_X + ' ' + CY
         : 'M' + CX + ' ' + CY + ' L' + bend.toFixed(1) + ' ' + y.toFixed(1) +
           ' L' + SPUR_X + ' ' + y.toFixed(1) });
-      dots.push({ lid: lid, id: S.line(lid).stops[0], x: SPUR_X, y: y });
+      if (S.line(lid).stops && S.line(lid).stops[0])
+        dots.push({ lid: lid, id: S.line(lid).stops[0], x: SPUR_X, y: y });
     });
 
     order.forEach(function (e, i) {
@@ -59,6 +64,66 @@
       if (ys.length > 1) {
         ticks.push({ id: e.id, x: x, y1: Math.min.apply(null, ys), y2: Math.max.apply(null, ys) });
       }
+    });
+
+    /* 分支线：形状按相对父站的折线方向缩进 BRANCH_EXTENT 格；父线可以是
+       走廊线或另一条分支线。轨道伸出站点的那一截也只画到缩略图边缘，
+       不撑破方框。                                                       */
+    var branchCache = {}, visiting = {};
+    function fit(v) { return Math.max(2, Math.min(98, v)); }
+    function branchGeom(bid) {
+      if (branchCache[bid]) return branchCache[bid];
+      if (visiting[bid]) return null;
+      var B = S.line(bid);
+      if (!B || B.broken || !B.attach || !B.paths || !B.paths[0]) return null;
+      visiting[bid] = true;
+      var attach, P = B.parent && S.line(B.parent);
+      if (P && P.kind === 'branch') {
+        var parentGeom = branchGeom(B.parent);
+        if (!parentGeom) { visiting[bid] = false; return null; }
+        attach = parentGeom.points[B.at] || parentGeom.attach;
+      } else {
+        var rowI = orderIndex[B.at];
+        var ax = rowI === undefined ? (X0 + X1) / 2 : slotX(rowI);
+        var ay = (P && P.kind === 'corridor') ? rowY(B.parent) : CY;
+        attach = [ax, ay];
+      }
+      var sb = B.stopBox || { minX: B.attach.x, maxX: B.attach.x, minY: B.attach.y, maxY: B.attach.y };
+      var extent = Math.max(1,
+        Math.abs(sb.minX - B.attach.x), Math.abs(sb.maxX - B.attach.x),
+        Math.abs(sb.minY - B.attach.y), Math.abs(sb.maxY - B.attach.y));
+      var scale = BRANCH_EXTENT / extent;
+      var g = { attach: attach, scale: scale, points: {} };
+      (B.stops || []).forEach(function (id) {
+        var q = B.pos && B.pos[id];
+        if (!q) return;
+        g.points[id] = [
+          fit(attach[0] + (q.x - B.attach.x) * scale),
+          fit(attach[1] + (q.y - B.attach.y) * scale)
+        ];
+      });
+      visiting[bid] = false;
+      branchCache[bid] = g;
+      return g;
+    }
+
+    branches.forEach(function (bid) {
+      var B = S.line(bid);
+      var g = branchGeom(bid);
+      if (!g) return;
+      function mapPt(p) {
+        return [fit(g.attach[0] + (p[0] - B.attach.x) * g.scale),
+                fit(g.attach[1] + (p[1] - B.attach.y) * g.scale)];
+      }
+      var pts = (B.paths[0] || []).map(mapPt);
+      paths.push({ lid: bid, d: pts.map(function (p, i) {
+        return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+      }).join(' ') });
+      (B.stops || []).forEach(function (id) {
+        var q = g.points[id];
+        if (q) dots.push({ lid: bid, id: id, x: q[0], y: q[1] });
+      });
+      dots.push({ lid: bid, id: B.at, x: g.attach[0], y: g.attach[1] });
     });
 
     return { paths: paths, dots: dots, ticks: ticks };
@@ -87,7 +152,7 @@
 
   S.updateMinimap = function () {
     var el = S.qs('#minimap'); if (!el) return;
-    var cur = S.state.line;
+    var cur = S.focusLine ? S.focusLine() : S.state.line;
     S.qsa('.mini-track', el).forEach(function (t) {
       t.classList.toggle('is-dim', !!cur && t.dataset.line !== cur);
     });

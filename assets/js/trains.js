@@ -4,9 +4,10 @@
      · 支线列车  ── 从左侧三条信息线里随机挑一条，在中央站和终点站之间往返
      · 干线列车  ── 从学术线 / 生活线里随机挑一条，沿竖直段开出屏幕，
                     在外面等 offscreenDwell 再开回来（不走那条几千单位的全程）
-     · 走廊列车  ── 每条走廊线各一辆，逐站运行：每一站停 stationDwell 再开往
+     · 走廊列车  ── 每条主走廊线各一辆，逐站运行：每一站停 stationDwell 再开往
                     下一站，到最后一站折返。范围严格卡在最左和最右两站之间。
-                    进站看条形图的时候看到的就是它。
+     · 分支列车  ── 每条分支线各一辆，沿本线的折线路径在父站和最后一个分支站
+                    之间逐站往返，竖直、拐弯、斜线都能走。
    列车画在站点下面一层，不会遮住站名和菱形。
    开了系统「减弱动态效果」时整套不启用。
    ========================================================================== */
@@ -15,31 +16,6 @@
   var S = w.Site;
   var trains = [], raf = null, started = 0;
 
-  /* ---------- 折线上的定位 ---------- */
-  function cumulative(pts) {
-    var cs = [0];
-    for (var i = 1; i < pts.length; i++) {
-      cs.push(cs[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    }
-    return cs;
-  }
-  function pointAt(pts, cs, s) {
-    var total = cs[cs.length - 1];
-    s = Math.max(0, Math.min(total, s));
-    for (var i = 1; i < cs.length; i++) {
-      if (s <= cs[i] || i === cs.length - 1) {
-        var seg = cs[i] - cs[i - 1] || 1;
-        var t = (s - cs[i - 1]) / seg;
-        var a = pts[i - 1], b = pts[i];
-        return {
-          x: a[0] + (b[0] - a[0]) * t,
-          y: a[1] + (b[1] - a[1]) * t,
-          a: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI
-        };
-      }
-    }
-    return { x: pts[0][0], y: pts[0][1], a: 0 };
-  }
   function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
@@ -73,7 +49,7 @@
   function makeTrain(spec) {
     var sch = schedule(spec.stops, spec.dwells, spec.speed);
     return {
-      el: null, pts: spec.pts, cs: cumulative(spec.pts),
+      el: null, pts: spec.pts, cs: S.polyDist(spec.pts),
       seq: sch.seq, cycle: sch.total,
       offset: Math.random() * sch.total,
       line: spec.line, corridor: spec.corridor || null
@@ -87,7 +63,7 @@
       if (p >= tr.seq[i].t0 && p < tr.seq[i].t0 + tr.seq[i].dur) { g = tr.seq[i]; break; }
     }
     var s = (g.b === g.a) ? g.a : g.a + (g.b - g.a) * ease((p - g.t0) / g.dur);
-    var pt = pointAt(tr.pts, tr.cs, s);
+    var pt = S.polyPoint(tr.pts, tr.cs, s);
     return { x: pt.x, y: pt.y, a: pt.a + (g.dir < 0 ? 180 : 0) };
   }
 
@@ -100,24 +76,29 @@
     var out = [];
 
     /* 支线：随机一条，在中央站与终点站之间往返 */
-    var spurs = S.lineIds().filter(function (l) { return S.line(l).kind !== 'corridor'; });
+    var spurs = S.lineIds().filter(function (l) { return S.line(l).kind === 'spur'; });
     if (spurs.length) {
-      var sp = pick(spurs), pts = S.line(sp).paths[0], cs = cumulative(pts);
-      out.push({ line: sp, pts: pts, speed: speed,
-                 stops: [0, cs[cs.length - 1]], dwells: [dwell, dwell] });
+      var sp = pick(spurs), pts = S.line(sp).paths && S.line(sp).paths[0];
+      if (pts && pts.length >= 2) {
+        var cs = S.polyDist(pts);
+        out.push({ line: sp, pts: pts, speed: speed,
+                   stops: [0, cs[cs.length - 1]], dwells: [dwell, dwell] });
+      }
     }
 
     /* 干线：随机一条有竖直段的走廊线，开出屏幕再回来 */
     var stems = S.corridorLines().filter(function (l) { return (S.line(l).row || 0) !== 0; });
     if (stems.length && C) {
-      var st = pick(stems), spts = S.line(st).paths[0];
-      var run = Math.min(cfg.stemRun || 950, cumulative(spts)[1] || 950);
-      out.push({ line: st, pts: [spts[0], spts[1]], speed: speed,
-                 stops: [0, run], dwells: [dwell, cfg.offscreenDwell || 5000] });
+      var st = pick(stems), spts = S.line(st).paths && S.line(st).paths[0];
+      if (spts && spts.length >= 2) {
+        var run = Math.min(cfg.stemRun || 950, S.polyDist(spts)[1] || 950);
+        out.push({ line: st, pts: [spts[0], spts[1]], speed: speed,
+                   stops: [0, run], dwells: [dwell, cfg.offscreenDwell || 5000] });
+      }
     }
 
-    /* 走廊：每条线各一辆，按自己的站表逐站停靠。
-       范围就是这条线最左和最右那两站，不会越界。                */
+    /* 主走廊线：每条线各一辆，按自己的站表逐站停靠。
+       范围就是这条线最左和最右那两站，不会越界。                 */
     if (C) {
       var sd = (cfg.stationDwell === undefined) ? 2000 : cfg.stationDwell;
       S.corridorLines().forEach(function (lid) {
@@ -132,6 +113,30 @@
           pts: [[x0, y], [x1, y]],
           stops: xs.map(function (x) { return x - x0; }),
           dwells: xs.map(function () { return sd; })
+        });
+      });
+
+      /* 分支线：沿折线路径从父站到最后一个分支站逐站往返。
+         分支站用菱形，车身收小到停站时能被菱形盖住，不会糊成一条粗杠。 */
+      S.branchLines().forEach(function (bid) {
+        var B = S.line(bid);
+        if (B.broken || !B.stops) return;
+        var pts = B.paths && B.paths[0];
+        if (!pts || pts.length < 2) return;
+        var stops = [0];
+        B.stops.forEach(function (id) {
+          if (typeof B.stopDist[id] === 'number') stops.push(B.stopDist[id]);
+        });
+        stops.sort(function (a, b) { return a - b; });
+        if (stops.length < 2) return;
+        var gap = Infinity;
+        for (var i = 1; i < stops.length; i++) gap = Math.min(gap, stops[i] - stops[i - 1]);
+        var baseLen = cfg.length || 96, baseWid = cfg.width || 36;
+        out.push({
+          line: bid, corridor: bid, speed: speed, pts: pts,
+          stops: stops, dwells: stops.map(function () { return sd; }),
+          length: Math.max(20, Math.min(baseLen, gap * 0.2)),
+          width: Math.min(baseWid, Math.max(16, baseWid * 0.62))
         });
       });
     }
@@ -150,11 +155,12 @@
     var len = cfg.length || 96, wid = cfg.width || 36;
     var html = specs().map(function (sp) {
       trains.push(makeTrain(sp));
+      var tl = sp.length || len, tw = sp.width || wid;
       return '<g class="train" data-line="' + sp.line + '"' +
         (sp.corridor ? ' data-corridor="' + sp.corridor + '"' : '') +
         ' style="--tr-color:' + S.line(sp.line).color + '">' +
-        '<rect class="train__body" x="' + (-len / 2) + '" y="' + (-wid / 2) +
-        '" width="' + len + '" height="' + wid + '"/></g>';
+        '<rect class="train__body" x="' + (-tl / 2) + '" y="' + (-tw / 2) +
+        '" width="' + tl + '" height="' + tw + '"/></g>';
     }).join('');
 
     var g = document.createElementNS('http://www.w3.org/2000/svg', 'g');

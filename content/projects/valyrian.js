@@ -18,7 +18,7 @@ defineStation({
 
     { type: 'heading', text: { zh: '为什么', en: 'Why this one' } },
     { type: 'text', text: {
-      zh: '小说里的语言，因为喜欢，学就觉得有意思。',
+      zh: '小说里的语言，因为喜欢，学起来就觉得有意思。',
       en: 'It is a language from a novel. I like it, so studying it is interesting.' } },
 
     { type: 'heading', text: { zh: '语言里几个好玩的地方', en: 'A few odd corners' } },
@@ -32,9 +32,9 @@ defineStation({
 
     { type: 'heading', text: { zh: '指错', en: 'Corrections' } },
     { type: 'text', text: {
-      zh: '学到名词变格时，发现官方维基的 Najahho 词条里，单个名词的竖表和页面下方的总表对不上。一共四处，全在总表一侧，竖表反而都合乎变格规则。看起来像是誊写时的小偏移。\n\n' +
+      zh: '学到名词变格时，发现官方维基的 Najahho 词条里，单个名词的竖表和页面下方的总表对不上。错误全在总表一侧，竖表反而都合乎变格规则。看起来像是誊写时的小偏移。\n\n' +
           '维基只有登录页，找不到注册入口，改不了。于是整理成邮件发给语言创造者 David J. Peterson。',
-      en: 'While working through noun declensions, I found four places on the official wiki’s Najahho page where a noun’s own vertical table disagreed with the synopsis table further down. All four errors sat on the synopsis side. The vertical tables matched the declension rules. It looked like a small transcription drift.\n\n' +
+      en: 'While working through noun declensions, I found places on the official wiki’s Najahho page where a noun’s own vertical table disagreed with the synopsis table further down. All the errors sat on the synopsis side; the vertical tables matched the declension rules. It looked like a small transcription drift.\n\n' +
           'The wiki only had a login page and no way to register, so I could not fix it myself. I wrote it up and emailed David J. Peterson.' } },
 
     { type: 'text', text: {

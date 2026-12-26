@@ -135,16 +135,49 @@
   /* ---------- 启动时推导几何 ----------
      走廊的一切都是算出来的，不是写死的：
        · 每个项目的 x 坐标   ← corridor.order 的位置 × step
-       · 两条线的 stops      ← corridor.order 里每项的 on
-       · 45° 拐弯的落点      ← riseY 与 gap
+       · 每条线的 stops      ← corridor.order 里每项的 on
+       · 轨道高度与伴随行    ← row、rise、rowGap、stemGap
+       · 伴随轨道的拐平点    ← startX − companionGap 与 approach
        · 轨道末端            ← 最后一站 + margin
+     分支线的位置、折线与站点分布同样由父站、shape 和 order / stopAt 推导。
      加一站、删一站、把一站变成重合站，都只动 corridor.order 一行。      */
+  /* ---------- 折线工具 ---------- */
+  function polyDist(pts) {
+    var cs = [0];
+    for (var i = 1; i < pts.length; i++) {
+      cs.push(cs[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    }
+    return cs;
+  }
+  function polyPoint(pts, cs, s) {
+    s = Math.max(0, Math.min(cs[cs.length - 1], s));
+    for (var i = 1; i < cs.length; i++) {
+      if (s <= cs[i] || i === cs.length - 1) {
+        var seg = cs[i] - cs[i - 1] || 1;
+        var t = (s - cs[i - 1]) / seg;
+        var a = pts[i - 1], b = pts[i];
+        return {
+          x: a[0] + (b[0] - a[0]) * t,
+          y: a[1] + (b[1] - a[1]) * t,
+          a: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI
+        };
+      }
+    }
+    return { x: pts[0][0], y: pts[0][1], a: 0 };
+  }
+  Site.polyDist = polyDist;
+  Site.polyPoint = polyPoint;
+
+  /* ---------- 分支线几何 ----------
+     分支线（kind: 'branch'）从父线某站（parent / at）分出去。shape 是相对父站
+     的折线顶点，可以是竖直、水平、斜线或任意拐弯；站点按 order 沿折线均匀
+     放置，也可用 stopAt 指定沿折线的距离。位置、可见范围和取景框都由这些推导。 */
   Site.prepare = function () {
     var cfg = Site.config, C = cfg.corridor;
     cfg.slots = cfg.slots || {};
     if (!C) return;
 
-    var cl = Site.lineIds().filter(function (l) { return cfg.lines[l].kind === 'corridor'; });
+    var cl = Site.corridorLines();
 
     C.order.forEach(function (e, i) { cfg.slots[e.id] = C.startX + i * C.step; });
     var lastX = C.startX + Math.max(0, C.order.length - 1) * C.step;
@@ -202,6 +235,92 @@
       if (!L.labelSide) L.labelSide = ((L.row || 0) < 0) ? 'bottom' : 'top';
     });
 
+    /* 分支线按依赖顺序处理：父线可以是主走廊线，也可以是另一条已算好的分支线。
+       先给每条分支线置空几何；配置缺失或非法时保持未绘制状态，后续渲染直接跳过。 */
+    var branches = Site.branchLines();
+    branches.forEach(function (lid) {
+      var L = cfg.lines[lid];
+      L.stops = []; L.paths = []; L.pos = {}; L.stopDist = {};
+      L.stopBox = null; L.attach = null; L.viewBox = null; L.broken = false;
+    });
+    var pending = branches.slice(), guard = 0;
+    while (pending.length && guard++ <= pending.length) {
+      var progressed = false, deferred = [];
+      pending.forEach(function (lid) {
+        var L = cfg.lines[lid];
+        var P = L.parent && cfg.lines[L.parent];
+        var parentReady = P && (P.kind !== 'branch' || (P.pos !== undefined && !P.broken));
+        if (!parentReady) { deferred.push(lid); return; }
+        var parentStops = P.stops || [];
+        var parentHas = parentStops.indexOf(L.at) !== -1 || (P.kind === 'branch' && P.at === L.at);
+        if (!parentHas) {
+          L.broken = true;
+          console.warn(lid + ' 的父站 at:' + L.at + ' 不在父线 ' + L.parent + ' 上，分支线未绘制。');
+          return;
+        }
+        var origin = Site.posOn(L.at, L.parent);
+        var rel = [];
+        if (Array.isArray(L.shape)) {
+          L.shape.forEach(function (p) {
+            if (!Array.isArray(p) || !isFinite(p[0]) || !isFinite(p[1])) return;
+            if (p[0] === 0 && p[1] === 0) return;
+            rel.push([+p[0], +p[1]]);
+          });
+        }
+        if (!rel.length) rel = [[0, -320]];
+        var pts = [[origin.x, origin.y]];
+        rel.forEach(function (p) {
+          pts.push([origin.x + p[0], origin.y + p[1]]);
+        });
+
+        L.paths = [pts];
+        L.attach = { x: origin.x, y: origin.y };
+        var cs = polyDist(pts);
+        var total = cs[cs.length - 1] || 1;
+        var order = Array.isArray(L.order) ? L.order.slice() : [];
+        L.stops = order;
+        L.pos = {};
+        L.stopDist = {};
+        var n = order.length;
+        var stopXs = [origin.x], stopYs = [origin.y];
+        order.forEach(function (id, i) {
+          var raw = Array.isArray(L.stopAt) ? L.stopAt[i] : undefined;
+          var d = (typeof raw === 'number' && isFinite(raw))
+            ? raw : total * (i + 1) / (n + 1);
+          d = Math.max(0, Math.min(total, d));
+          var q = polyPoint(pts, cs, d);
+          L.pos[id] = q;
+          L.stopDist[id] = d;
+          stopXs.push(q.x); stopYs.push(q.y);
+          cfg.slots[id] = q.x;
+        });
+        L.stopBox = {
+          minX: Math.min.apply(null, stopXs), maxX: Math.max.apply(null, stopXs),
+          minY: Math.min.apply(null, stopYs), maxY: Math.max.apply(null, stopYs)
+        };
+
+        /* 取景框：轨道、站点、父站和站名朝向都算进去 */
+        var xs = [origin.x], ys = [origin.y], pad = 28;
+        pts.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); });
+        order.forEach(function (id) { xs.push(L.pos[id].x); ys.push(L.pos[id].y); });
+        var minX = Math.min.apply(null, xs) - pad, maxX = Math.max.apply(null, xs) + pad;
+        var minY = Math.min.apply(null, ys) - pad, maxY = Math.max.apply(null, ys) + pad;
+        if (!L.labelSide) L.labelSide = 'right';
+        if (L.labelSide === 'right') maxX += 220;
+        else if (L.labelSide === 'left') minX -= 220;
+        else if (L.labelSide === 'top') minY -= 90;
+        else if (L.labelSide === 'bottom') maxY += 100;
+        L.viewBox = { minX: minX, minY: minY, maxX: maxX, maxY: maxY };
+        L.viewCenter = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
+        progressed = true;
+      });
+      pending = deferred;
+      if (!progressed) break;
+    }
+    pending.forEach(function (lid) { cfg.lines[lid].broken = true; });
+    if (pending.length)
+      console.warn('分支线的父级不存在或尚未推导：' + pending.join(', '));
+
     var need = rowSpan + 40;
     cl.forEach(function (lid) {
       if ((cfg.lines[lid].viewSpan || 0) < need)
@@ -219,6 +338,9 @@
     var L = Site.line(lineId), C = Site.config.corridor;
     if (L.kind === 'corridor' && C) {
       return { min: C.railMin, max: C.endX + 80 };
+    }
+    if (L.kind === 'branch') {
+      return { min: L.viewBox.minX - 160, max: L.viewBox.maxX + 160 };
     }
     var xs = [];
     (L.paths || []).forEach(function (pl) { pl.forEach(function (p) { xs.push(p[0]); }); });
@@ -243,22 +365,65 @@
   Site.corridorLines = function () {
     return Site.lineIds().filter(function (l) { return Site.line(l).kind === 'corridor'; });
   };
+  Site.branchLines = function () {
+    return Site.lineIds().filter(function (l) { return Site.line(l).kind === 'branch'; });
+  };
+  /* 轨道类线路 = 主走廊线 + 正常绘制的分支线；信息支线不参与换乘判定 */
+  Site.railLines = function () {
+    return Site.lineIds().filter(function (l) {
+      var L = Site.line(l), k = L.kind;
+      return k === 'corridor' || (k === 'branch' && !L.broken);
+    });
+  };
 
-  /* 某项目属于哪几条线（由各线 stops 反查，配置只写一次） */
+  /* 某项目属于哪几条线（由各线 stops 反查，配置只写一次）。
+     分支线的父站 at 同时属于父线与分支线，换乘站因此自动成立。 */
   Site.linesOf = function (id) {
-    return Site.lineIds().filter(function (l) { return Site.line(l).stops.indexOf(id) !== -1; });
+    return Site.lineIds().filter(function (l) {
+      var L = Site.line(l);
+      if (L.broken) return false;
+      return (L.stops || []).indexOf(id) !== -1 || (L.kind === 'branch' && L.at === id);
+    });
   };
-  /* 走廊上同时属于学术线和生活线 = 重合站点 */
+  /* 同时挂在两条以上轨道类线路上 = 换乘站 */
   Site.isShared = function (id) {
-    return Site.linesOf(id).filter(function (l) { return Site.line(l).kind === 'corridor'; }).length > 1;
+    return Site.linesOf(id).filter(function (l) {
+      var k = Site.line(l).kind;
+      return k === 'corridor' || k === 'branch';
+    }).length > 1;
   };
+  /* 站点在轨道网的固定 x 槽位上（主走廊站或分支站） */
   Site.isCorridor = function (id) { return Site.config.slots[id] !== undefined; };
 
-  /* 项目在某条线上的坐标：走廊项目共用 x（slot），y 由线路的轨道高度决定 */
+  /* 项目在某条线上的坐标：主走廊站共用 x 槽位，y 由轨道高度决定；
+     分支站的位置已经按折线算好，直接查本线的 pos 表。               */
   Site.posOn = function (id, lineId) {
-    if (Site.isCorridor(id)) return { x: Site.config.slots[id], y: Site.line(lineId).trackY || 0 };
+    var L = Site.line(lineId) || {};
+    if (L.kind === 'branch' && L.pos && L.pos[id]) {
+      var q = L.pos[id];
+      return { x: q.x, y: q.y };
+    }
+    if (L.kind === 'branch' && L.at === id && L.attach) {
+      return { x: L.attach.x, y: L.attach.y };
+    }
+    if (Site.isCorridor(id)) return { x: Site.config.slots[id], y: L.trackY || 0 };
     var p = Site.config.positions[id] || [0, 0];
     return { x: p[0], y: p[1] };
+  };
+
+  /* 当前画面聚焦的轨道线：分支站归分支线；父线上被分支当作起点的换乘站
+     也切到对应分支，这样点进换乘站时镜头和手势都落在分支上。
+     父线本身是分支线时同样沿父链找下一级分支。                         */
+  Site.focusLine = function (lineId, projectId) {
+    var st = Site.state || {};
+    if (arguments.length < 2) { lineId = st.line; projectId = st.project; }
+    if (!lineId) return null;
+    var bs = Site.branchLines();
+    for (var i = 0; i < bs.length; i++) {
+      var B = Site.line(bs[i]);
+      if (!B.broken && B.parent === lineId && B.at === projectId) return bs[i];
+    }
+    return lineId;
   };
 
   /* 老版里线路只是普通的分类，不叫「线」。内容文件可用 retroLabel 覆盖。 */
@@ -296,7 +461,9 @@
   Site.allIds = function () {
     var seen = {}, out = [];
     Site.lineIds().forEach(function (l) {
-      Site.line(l).stops.forEach(function (s) { if (!seen[s]) { seen[s] = 1; out.push(s); } });
+      (Site.line(l).stops || []).forEach(function (s) {
+        if (!seen[s]) { seen[s] = 1; out.push(s); }
+      });
     });
     return out;
   };
@@ -356,7 +523,9 @@
       });
   };
 
-  /* 键盘 1-9 直达：先线路，后线路首站 */
-  Site.hotkeys = function () { return Site.lineIds(); };
+  /* 键盘 1-9 直达：只看会出现在顶栏上的线路，分支线不进顶栏也不占数字键 */
+  Site.hotkeys = function () {
+    return Site.lineIds().filter(function (l) { return Site.line(l).kind !== 'branch'; });
+  };
 
 })(window);

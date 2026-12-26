@@ -10,7 +10,7 @@ defineStation({
     en: 'Sunny Bear'
   },
   subtitle: {
-    zh: '一台放在心理咨询室门外的桌面设备，面向的是推开门之前的那几分钟。',
+    zh: '一台放在心理咨询室门外的桌面设备，面向的是开门前的几分钟。',
     en: 'A desktop device for the minutes before the counseling-room door opens.'
   },
   date: '2025 – 2026',
@@ -76,9 +76,9 @@ defineStation({
           } } ],
       [ { type: 'text', text: {
           zh: '既然是给一个已经很紧张的人用的，第一件要减掉的就是压迫感。我们选了泰迪熊。这个形象就暗示：它是可以抱的，可以对着说话的，而且不会伤害你。\n\n' +
-              '帽子用的是川剧盔头。戴上之后它不再是一只随处都能买到的玩具熊，而是一件本地色彩的东西。',
+              '帽子用的是川剧盔头，增加本地的川剧文化色彩。',
           en: 'The person using it is already tense, so the first thing to take away is pressure. We chose a teddy bear — an image that suggests it can be hugged, spoken to, and will not hurt you.\n\n' +
-              'The hat is a Sichuan opera headdress. Wearing it, the bear stops being a toy you could buy anywhere and becomes something local.'
+              'The hat is a Sichuan opera headdress, adding a touch of local Sichuan opera culture.'
         } } ]
     ] },
 
@@ -93,7 +93,7 @@ defineStation({
         { type: 'image', src: 'media/images/sunnybear/survey-background.jpg',
           caption: {
             zh: '背景数据，摘自《2020 年国民心理健康状况报告》与《中国国民心理健康报告 2021—2022》。',
-            en: 'Background figures, taken from two national mental-health reports published in 2020 and 2022.'
+            en: 'Background figures, from the 2020 National Mental Health Report and the China National Mental Health Report 2021–2022.'
           } } ],
       { stick: true, blocks: [
         { type: 'text', text: {
@@ -310,8 +310,8 @@ defineStation({
     { type: 'list', items: [
       { zh: '功能仍然偏单一。七个模块可能不够。',
         en: 'The functions are still narrow. Seven modules may not be enough.' },
-      { zh: '心灵涂鸦的抠图不稳。抠图 API 找不准蜡笔画在横线本上的边缘，失败时整条链路都停下来，试用中有时候要拍三四次才成功。',
-        en: 'Soul Doodle’s cut-out is unreliable: RemoveBG cannot always find the edge of a crayon drawing on lined paper, and when it misses the whole chain stops. In the trial it sometimes took three or four attempts.' },
+      { zh: '心灵涂鸦的抠图不稳。抠图 API 有时找不准蜡笔画在横线本上的边缘，试用中有时候要拍三四次才成功。',
+        en: 'Soul Doodle’s cut-out is unreliable. The cut-out API sometimes cannot find the edge of a crayon drawing on lined paper; in the trial it sometimes took three or four attempts.' },
       { zh: '试用只有 32 人、两周、一所学校，样本小，而且来自我们最容易得到好评的地方。',
         en: 'The trial was thirty-two people, two weeks, one school — a small sample, from the place most likely to be kind to us.' },
     ] },

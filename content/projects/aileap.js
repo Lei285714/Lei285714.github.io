@@ -11,8 +11,8 @@ defineStation({
     en: 'AILEAP Creator Lab'
   },
   subtitle: {
-    zh: '这个项目把一个线上访谈栏目的问题——「AI 会怎么改变你的工作」——带进了社区活动室。',
-    en: 'This project carries the question an online interview series once asked — how will AI change your work? — into a community activity room.'
+    zh: '这个项目把一个线上访谈栏目的问题「AI 会怎么改变你的工作」带进了社区活动室。',
+    en: 'This project brings an online interview series’ question, “How will AI change your work?”, into a community activity room.'
   },
   date: '2025 – 2026',
   tags: [
@@ -49,10 +49,10 @@ defineStation({
     { type: 'split', ratio: [1, 1], align: 'center', cols: [
       [ { type: 'text', text: {
           zh: 'Selina 在她的中学办过一个线上访谈栏目，叫《AI 时代 100 个人机共生的职业》，一期一期地问不同行业的人：AI 会怎么改变你的工作。做下来她反复听到同一句话——科技的价值在于赋能，而不是替代；而消除一个人对 AI 的恐惧，最有效的办法是让他自己上手做。\n\n' +
-              '栏目在线上确实有一些播放量。但她采访过的经历，和一个住在普通社区、放学后除了刷短视频没别的事干的十岁孩子之间，隔着的不是信息，是一个可以改变的环境，走得进去的房间。\n\n' +
+              '栏目在线上确实有一些播放量。但她采访过的经历，和一个住在普通社区、放学后除了刷短视频没别的事干的十岁孩子之间，隔着的不只是信息差，还需要一个可以改变的环境，走得进去的房间。\n\n' +
               '要让这件事变成一个真的能开门的房间，缺的是课程，是能跑起来的东西，是一个孩子推门进来之后接下来的几个学期具体干什么。这就是我所做的事情了。',
           en: 'At her middle school Selina ran an online interview series, A Hundred Jobs Living Alongside AI, asking one industry after another: how will AI change your work? Over and over she heard the same sentence — technology’s value is to empower, not replace; and the surest way to dissolve a person’s fear of AI is letting them build with their own hands.\n\n' +
-              'The series got views. But between her interviews and a ten-year-old with nothing to do after school but scroll short videos, what stands is not information but a room — an environment that can change them, a room they can walk into.\n\n' +
+              'The series got views. But what separates her interviews from a ten-year-old in an ordinary neighborhood with nothing else to do after school but scroll short videos is more than an information gap: it takes an environment that can change things, a room they can walk into.\n\n' +
               'To make that room real, what was missing was a curriculum, something that runs, and an answer to what a child actually does for the next few semesters after walking in. That is what I did.'
         } } ],
       [ { type: 'image', src: 'media/images/aileap/interview-column.jpg',
@@ -95,10 +95,8 @@ defineStation({
           ratio: '16/9', fit: 'cover',
           caption: { zh: '学生工作台，右侧是常驻的 AI mentor。', en: 'The student workbench, with the AI mentor docked on the right.' } } ],
       [ { type: 'text', text: {
-          zh: '把这个大纲做成能跑的原型，用的就是课程想教的这一套：原型的第一版是我用 AI 生成的，然后我花了远比生成长得多的时间，一处一处地改。AI 给的课程结构是扁平的列表，我要的是我那棵技能树；AI 给的 mentor 是一个通用聊天框，我要的是一个知道你上节课卡在哪里、可以自定义学习的 Agent。\n\n' +
-              '生成的那一版能看，改完的这一版才能教。这两版之间的距离，就是我在课程里想让孩子亲手量一遍的那段距离。',
-          en: 'Turning the syllabus into a working prototype was itself the lesson the course teaches. The first version I generated with AI; then spent far longer than the generating took, changing it piece by piece. The structure it gave was a flat list; I wanted my skill tree. The mentor it gave was a generic chat box; I wanted an agent that knows where you got stuck last lesson and adapts to you.\n\n' +
-              'The generated version could be looked at; the edited version could teach. That distance is what I want a child to measure out with their own hands.'
+          zh: '把这个大纲做成能跑的原型，用的就是课程想教的这一套：原型的第一版是我用 AI 生成的，然后我花了远比生成长得多的时间，一处一处地改。AI 给的课程结构是扁平的列表，我要的是我那棵技能树；AI 给的 mentor 是一个通用聊天框，我要的是一个知道你上节课卡在哪里、可以自定义学习的 Agent。',
+          en: 'Turning the syllabus into a working prototype was itself the lesson the course teaches. The first version I generated with AI; then I spent far longer than the generating took, changing it piece by piece. The structure it gave was a flat list; I wanted my skill tree. The mentor it gave was a generic chat box; I wanted an agent that knows where you got stuck last lesson and adapts to you.'
         } } ]
     ] },
 
@@ -118,10 +116,10 @@ defineStation({
       [ { type: 'text', text: {
           zh: '左边是一张笑脸，右边出现同一张图的像素网格和数值。\n\n' +
               '下面那条滑块叫 Resolution / Sampling Rate。拉到 18×18 的时候，那张脸还认得出来是在笑。再往下拉就认不出了。\n\n' +
-              '这一格底下有一句话：如果 AI 只是记住了 [0, 255, ...] 这串数组代表「开心」，它真的理解开心是什么吗？我没有给答案，但是每个孩子的心里，都会有他们自己的答案。',
+              '这一格底下有一句话：如果 AI 只是记住了 [0, 255, ...] 这串数组代表「开心」，它真的理解开心是什么吗？我相信每个孩子的心里，都会有他们自己的答案。',
           en: 'On the left, a smiling face. On the right, the same picture as a grid of pixel values.\n\n' +
               'The slider below is Resolution / Sampling Rate. At 18 × 18 the face is still recognizably smiling; any lower, it stops being one.\n\n' +
-              'At the bottom sits one sentence: if all the AI did was memorize that [0, 255, ...] means “happy,” does it understand happy? I never gave an answer; every child carries one away.'
+              'At the bottom sits one sentence: if all the AI did was memorize that [0, 255, ...] means “happy,” does it understand happy? I believe every child will have their own answer.'
         } } ]
     ] },
 
@@ -172,25 +170,25 @@ defineStation({
     /* ── 七、三个入口 ───────────────────────────────────── */
     { type: 'heading', text: { zh: '不只有孩子在看这个系统', en: 'The Child Is Not the Only One Looking' } },
     { type: 'text', text: {
-      zh: '一个社区活动室里，需要看见这套系统的不止孩子一个。还有开门的人，和付钱的人。\n\n' +
+      zh: '一个社区活动室里，需要这套系统的不止孩子一个。还有开门的管理员和付钱的家长。\n\n' +
           '所以孩子进的是 My Workbench，社区科技主理人进的是管理端，家长进的是家长端。三个人看到的是同一套数据的三个切面。',
-      en: 'In a community activity room, the child is not the only one who needs to see the system — there is also whoever opens the door, and whoever pays.\n\n' +
+      en: 'In a community activity room, the child is not the only one who needs this system. There are also the administrator who opens the door and the parents who pay.\n\n' +
           'So the child gets My Workbench, the person running the room the admin console, the parent the parent view. Three people, three cuts through the same data.'
     } },
     { type: 'split', ratio: [1, 1], align: 'center', cols: [
       [ { type: 'image', src: 'media/images/aileap/portal-admin.png',
           caption: { zh: '管理端。', en: 'The admin console.' } } ],
       [ { type: 'text', text: {
-          zh: '管理端是最容易被跳过的一端，因为它对孩子没有任何用。但社区科技主理人不是我们，是社区中积极参与的学生，他们既可以学习知识，也可以协助管理社区。',
-          en: 'The admin console is the easiest to skip, being of no use to a child. But the person running the room is not one of us — it is the students who take an active part in the neighborhood, learning and helping run the community at once.'
+          zh: '管理端给社区科技主理人使用，他们是社区中积极参与的学生，他们既可以学习知识，也可以协助管理社区。',
+          en: 'The admin console is used by community tech leads, students who take an active part in the neighborhood and can both learn and help manage the community.'
         } } ]
     ] },
     { type: 'split', ratio: [1, 1], align: 'center', cols: [
       [ { type: 'text', text: {
-          zh: '家长端回答的是另一个问题：孩子的进步在哪里。\n\n' +
-              '家长打开看到的是一个画廊——孩子这几周做出来的东西，博物馆里孩子了解了的模型、救回来的那个模型。',
-          en: 'The parent view answers a different question: where the progress is.\n\n' +
-              'A parent opens a gallery — what the child made these past weeks: the models they came to know in the museum, the model they rescued.'
+          zh: '家长端回答的是孩子的进步在哪里。\n\n' +
+              '家长打开看到的是一个画廊——孩子这几周做出来的东西、博物馆里孩子了解了的作品和救回来的那个模型。',
+          en: 'The parent view answers where the child’s progress is.\n\n' +
+              'A parent opens to a gallery: the things the child made these past weeks, the works they learned about at the museum, and the model they rescued.'
         } } ],
       [ { type: 'image', src: 'media/images/aileap/portal-parent.png',
           caption: { zh: '家长端。', en: 'The parent view.' } } ]
@@ -219,8 +217,8 @@ defineStation({
     /* ── 十、局限 ───────────────────────────────────────── */
     { type: 'heading', text: { zh: '局限', en: 'Limitations' } },
     { type: 'list', items: [
-      { zh: '生理感知那条链依赖头显和手表开放数据，这两样都不是我们的硬件。缺了硬件合作方，它不成立。',
-        en: 'The physiological chain depends on the headset and watch opening their data, and neither is our hardware. Without a hardware partner it does not stand.' },
+      { zh: '我们的项目依赖头显和手表开放数据，需要硬件合作方的协助。',
+        en: 'Our project relies on the headset and watch opening their data and needs help from a hardware partner.' },
       { zh: '项目的实际运营方是一家本地公司，我们在合作结构里占 10%。也就是说，让这个房间长期开下去的能力，大部分不在我们手上。',
         en: 'The project is actually run by a local company; our share is ten percent. Most of the capacity to keep this room open does not sit with us.' }
     ] }

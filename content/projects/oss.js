@@ -26,17 +26,17 @@ defineStation({
     { type: 'heading', text: { zh: '课表编辑器', en: 'Schedule editor' } },
     { type: 'text', text: {
       zh: '学校把课表发给学生时要去掉教师姓名。手改太慢，最初写了个 Python 脚本批量去姓名、删指定课程，高一到高二每周大约花半小时维护。\n\n' +
-          '后来长成了桌面小工具 schedule-redactor。按学科类型保留或剔除课程，长课程名有保护词防止误伤，能认出只写了姓名的晚自习格子，中英界面可以切。填的是学校里每周都会用到的那点事。',
+          '后来长成了桌面小工具 schedule-redactor。按学科类型保留或剔除课程，长课程名有保护词防止误伤，能认出晚自习格子，附带中英界面。',
       en: 'Schedules sent to students have to drop teacher names. Editing by hand is slow, so I started with a Python script that stripped names in bulk and removed chosen courses, about half an hour a week through Grades 10 and 11.\n\n' +
-          'It later grew into a small desktop tool, schedule-redactor. Keep or drop courses by type, protect long course names from accidental cuts, recognize evening-study cells that hold only a name, and switch the interface between Chinese and English. It fills a need that shows up every week at school.'
+          'It later grew into a small desktop tool, schedule-redactor. Keep or drop courses by subject type, protect long course names from accidental cuts, recognize evening-study cells, and it comes with a Chinese and English interface.'
     } },
 
     { type: 'heading', text: { zh: 'AP 学习资料', en: 'AP study material' } },
     { type: 'text', text: {
       zh: '高二做了统计、环境科学、物理 C 电磁三门的中文资料，发在 GitHub 上。统计和环科是思维导图，电磁是按公式表顺序整理的复习提纲，都留了可编辑的源文件。\n\n' +
-          '高三还在做文学与写作、网络安全、微观经济。给修这些课的人用，也逼自己把结构画清楚。考纲会变，仓库里写明了按 2025 到 2026 学年整理。',
+          '高三还在做文学与写作、网络安全、微观经济。给修这些课的人用，也逼自己把结构画清楚。',
       en: 'In Grade 11 I put Chinese study material for three APs on GitHub: statistics, environmental science, and Physics C E&M. Statistics and environmental science are mind maps, E&M is a review outline ordered by the formula sheet, and editable sources ship with each.\n\n' +
-          'Grade 12 work covers Literature and Composition, Cybersecurity, and Microeconomics. Meant for anyone taking these courses, and a way to force my own structure to be clear. The syllabus moves, so the repos note they are arranged for the 2025 to 2026 school year.'
+          'Grade 12 work covers Literature and Composition, Cybersecurity, and Microeconomics. Meant for anyone taking these courses, and a way to force my own structure to be clear.'
     } },
 
     { type: 'heading', text: { zh: '非标准汉字识别', en: 'Non-standard character recognition' } },
@@ -50,9 +50,9 @@ defineStation({
     { type: 'heading', text: { zh: 'John Locke 写作 skill', en: 'John Locke essay skills' } },
     { type: 'text', text: {
       zh: 'john-locke-essay-skills 是给 John Locke 论文比赛用的一组 skill。把往届入围文章里的判断方法拆出来，做成带检查点的流程，从磨论点、排结构、核证据，到起稿和对照评分标准审一遍，每一步都停下来给人看。\n\n' +
-          '放出来的是历史和经济两类。写出来的任何东西都要人自己判断，仓库里的免责声明写得很清楚。',
+          '放出来的是历史和经济两类。免责声明写得我好累。',
       en: 'john-locke-essay-skills is a set of skills for the John Locke essay competition. Judgment methods distilled from past placed essays become a checkpointed flow, from sharpening the thesis and laying out the argument, to checking evidence, drafting, and auditing against the marking criteria, pausing at every step for a person to look.\n\n' +
-          'What is out covers History and Economics. Whatever comes out still needs human judgment, and the repository states that plainly.'
+          'What is out covers History and Economics. Writing the disclaimer wore me out.'
     } },
 
     { type: 'heading', text: { zh: '两套 Typora 主题', en: 'Two Typora themes' } },
@@ -71,7 +71,7 @@ defineStation({
 
     { type: 'heading', text: { zh: '在做的项目', en: 'Projects in progress' } },
     { type: 'text', text: {
-      zh: '两件手上还在弄的。一个是这个个人网站，整站是一张地铁图，作品集、学术和生活串在一起。另一个是 padink，把 Windows 精密触控板当成绝对定位手写板用的 PDF 批注原型，触控板上划定区域映射到屏幕，笔迹以标准 PDF Ink 注记写回文件，另有高亮和打字批注。padink 仓库还没公开。',
+      zh: '手上还有两件事。一个是这个个人网站，整站是一张地铁图，作品集、学术和生活串在一起。另一个是 padink，把 Windows 精密触控板当成绝对定位手写板用的 PDF 批注原型，触控板上划定区域映射到屏幕，笔迹以标准 PDF Ink 注记写回文件，另有高亮和打字批注。padink 仓库还没公开。',
       en: 'Two things still in hand. One is this site, the whole thing a metro map linking portfolio, academic, and life. The other is padink, a PDF annotation prototype that turns a Windows precision touchpad into an absolute-positioned writing tablet. Ink goes back into the file as standard PDF Ink annotations, with highlight and typed notes as well. The padink repository is not public yet.'
     } },
 

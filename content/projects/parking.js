@@ -87,9 +87,9 @@ defineStation({
           } } ],
       [ { type: 'text', text: {
           zh: '现有系统能够回答的是「有没有」，而不是「是哪一个」。\n\n' +
-              '这两者之间的距离，就是那十余分钟。',
+              '这两者之间的距离，就是那十余分钟的心碎。',
           en: 'Existing systems answer whether a space exists, not which one it is.\n\n' +
-              'The gap between those two answers is the ten minutes spent circling.'
+              'The distance between those two answers is those ten-odd minutes of heartbreak.',
         } } ]
     ] },
 
@@ -104,8 +104,8 @@ defineStation({
         } },
       { src: 'media/images/parking/prior-kiosk.jpg',
         caption: {
-          zh: '固定查询终端：须行至终端前方可查询，反向寻车时尤为不便。',
-          en: 'Fixed kiosk: you must walk to it to query, awkward when looking for your own car.'
+          zh: '固定查询终端：须至终端前方可查询，反向寻车时尤为不便。',
+          en: 'Fixed kiosk: you must be right in front of it to query, especially awkward when looking for your own car.'
         } },
 
       { src: 'media/images/parking/prior-beacon.png', fit: 'contain', bg: '#FFFFFF',
@@ -145,8 +145,8 @@ defineStation({
     /* ── 五、系统构成 ─────────────────────────────────────── */
     { type: 'heading', text: { zh: '系统构成', en: 'System Components' } },
     { type: 'text', text: {
-      zh: '系统由引导车、车库总控与移动端应用三部分构成。总控掌握各车位的占用状态，移动端接收用户的目的地选择，引导车获知自身在路径上的位置。三者信息互通，引导过程方能闭合。',
-      en: 'Three parts: the guide vehicle, the host controller, and the mobile app. The host knows which spaces are occupied, the app receives the chosen destination, the vehicle knows where it is on the route. Only when all three share what they know does the loop close.'
+      zh: '系统由引导车、车库总控与移动端应用三部分构成。总控掌握各车位的占用状态，移动端接收用户的目的地选择，引导车获知自身在路径上的位置。三者信息互通，闭合整个引导过程。',
+      en: 'Three parts: the guide vehicle, the host controller, and the mobile app. The host knows which spaces are occupied, the app receives the chosen destination, the vehicle knows where it is on the route. The three share information, and the guidance loop closes.'
     } },
 
     { type: 'image', maxh: 620,
@@ -171,8 +171,8 @@ defineStation({
       { src: 'media/images/parking/step-01-parts.jpg',
         label: { zh: '元件预装与联调', en: 'Bench-testing the components' },
         text: {
-          zh: '将各模块单独接线测试，确认功能正常后再考虑整体装配。',
-          en: 'Each module was wired and tested on its own before any thought was given to assembly.'
+          zh: '将各模块单独接线测试，确认功能正常后再整体装配。',
+          en: 'Each module was wired and tested on its own to confirm it worked before the whole thing was assembled.'
         } },
 
       { src: 'media/images/parking/step-02-proto.jpg',
@@ -189,8 +189,8 @@ defineStation({
           en: 'The turn: one camera could not do both jobs'
         },
         text: {
-          zh: '摄像头需同时承担循线与车位标签识别，两项任务相互争用帧率。车辆行进出现顿挫，标签识别亦频繁出错。这一问题的排查与解决是整个项目的转折点。',
-          en: 'The camera had to follow the line and read labels at once, and the two tasks competed for frames. The vehicle stuttered and misread often. Diagnosing and resolving this was the project’s turning point.'
+          zh: '摄像头需同时承担循线与车位标签识别，两项任务相互争用帧率。车辆行进出现顿挫，标签识别亦频繁出错。',
+          en: 'The camera had to follow the line and read labels at once, and the two tasks competed for frames. The vehicle stuttered and misread often.'
         } },
 
       { src: 'media/images/parking/step-04-mcqueen.jpg',
@@ -232,9 +232,9 @@ defineStation({
             en: 'The HUSKYLENS camera reading the label in front of a space.'
           } } ],
       [ { type: 'text', text: {
-          zh: '系统采用三层感知，各层职责互不重叠。\n\n' +
+          zh: '系统采用三层的感知系统，各层职责互不重叠。\n\n' +
               '贴地的灰度传感器识别地面导引线，负责行进不偏离路径；前置 HUSKYLENS 摄像头识别各车位前方的标签，负责判断是否抵达目标；四周的超声波模块监测前后左右的间距，调用扬声器发出提示',
-          en: 'Sensing works in three layers, none overlapping.\n\n' +
+          en: 'The system senses in three layers, with no overlap in responsibility.\n\n' +
               'Grayscale sensors at floor level read the guide line and hold the path. The HUSKYLENS camera reads the label at each space to decide whether the target is reached. Ultrasonic modules on all four sides watch the clearances and have the speaker announce a warning.'
         } } ]
     ] },

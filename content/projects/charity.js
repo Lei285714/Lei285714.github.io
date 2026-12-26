@@ -14,9 +14,15 @@ defineStation({
     { type: 'heading', text: { zh: '捐积分', en: 'Donating points' } },
     { type: 'text', text: {
       zh: 'Edge 浏览器搜索会累积积分，可以兑换。我把它持续捐给 CARE——一个 1945 年成立、做全球减贫的组织。\n\n' +
-          '累计 50 美元以上。数额不大，但为什么不呢。',
+          '累计 90 美元以上。数额不大，但为什么不呢。',
       en: 'Searching in the Edge browser builds up redeemable points. I keep donating them to CARE, a global anti-poverty organization founded in 1945.\n\n' +
-          'Over $50 so far. Not a large sum. Why not.' } },
+          'Over $90 so far. Not a large sum. Why not.' } },
+
+    { type: 'image', src: 'media/images/charity/edge-donation.png',
+      caption: {
+        zh: 'Edge 积分捐给 CARE 的徽章。已捐 92,000 分，下一档 150,000。',
+        en: 'Edge Rewards badges for giving points to CARE. 92,000 points donated, next badge at 150,000.'
+      } },
 
     { type: 'heading', text: { zh: '新浪云抢救', en: 'Sina cloud rescue' } },
     { type: 'text', text: {

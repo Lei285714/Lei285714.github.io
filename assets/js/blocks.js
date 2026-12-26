@@ -51,7 +51,7 @@
        封顶之后按原比例缩，不变形。 */
     var mh = (im.maxh !== undefined) ? im.maxh : ctx.maxh;
     if (mh) {
-      imgS += 'max-height:' + (+mh) + 'px;width:auto;';
+      imgS += 'max-height:' + (+mh) + 'px;width:auto;max-width:100%;height:auto;';
       /* 图缩小了，框也要跟着缩，否则边框和底色会在图两侧留出一条带子。
          fit-content 让框贴着缩小后的图，再居中。 */
       boxS += 'width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;';
@@ -118,15 +118,15 @@
   /* ---- heading ---- */
   R.heading = function (b) {
     var lv = b.level === 3 ? 3 : 2;
-    return '<h' + lv + ' class="blk blk-heading' + (lv === 3 ? ' blk-heading--3' : '') + '">' +
-           rich(t(b.text)) + '</h' + lv + '>';
+    return '<h' + lv + ' class="blk blk-heading' + (lv === 3 ? ' blk-heading--3' : '') +
+           widthCls(b) + '">' + rich(t(b.text)) + '</h' + lv + '>';
   };
 
   /* ---- text ---- 可写成字符串、数组或 {zh:[],en:[]} */
   R.text = function (b) {
     var ps = S.paras(b.text !== undefined ? b.text : b.content);
     if (!ps.length) return '';
-    return '<div class="blk blk-text">' +
+    return '<div class="blk blk-text' + widthCls(b) + '">' +
       ps.map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') +
       '</div>';
   };
@@ -146,7 +146,7 @@
     if (!Array.isArray(items)) items = [items];
     if (!items.length) return '';
     var tag = b.ordered ? 'ol' : 'ul';
-    return '<' + tag + ' class="blk blk-list">' +
+    return '<' + tag + ' class="blk blk-list' + widthCls(b) + '">' +
       items.map(function (i) { return '<li>' + rich(t(i)) + '</li>'; }).join('') +
       '</' + tag + '>';
   };
@@ -314,7 +314,7 @@
   R.meta = function (b) {
     var items = b.items || [];
     if (!items.length) return '';
-    return '<div class="blk blk-meta"><table class="meta"><tbody>' +
+    return '<div class="blk blk-meta' + widthCls(b) + '"><table class="meta"><tbody>' +
       items.map(function (i) {
         return '<tr><th>' + rich(t(i.k)) + '</th><td>' + rich(t(i.v)) + '</td></tr>';
       }).join('') +
@@ -325,7 +325,7 @@
   R.links = function (b) {
     var items = b.items || [];
     if (!items.length) return '';
-    return '<div class="blk blk-links"><div class="lnks">' +
+    return '<div class="blk blk-links' + widthCls(b) + '"><div class="lnks">' +
       items.map(function (i) {
         var note = t(i.note);
         /* 没写协议的 url 会被浏览器当相对路径去开本地文件。
@@ -351,7 +351,7 @@
     if (!items.length) return '';
     var uiLang = S.lang;
 
-    return '<div class="blk">' + items.map(function (p, i) {
+    return '<div class="blk' + widthCls(b) + '">' + items.map(function (p, i) {
       if (p.lang) S.lang = p.lang;              /* 锁定成写作语言 */
       var title = rich(t(p.title));
       var sum   = t(p.summary);
@@ -397,7 +397,7 @@
       '<a class="dio__open" target="_blank" rel="noopener" hidden>' + esc(S.ut('dioOpen')) + '</a>' +
       (b.src ? '<a class="dio__link" href="' + esc(b.src) + '" download>.drawio</a>' : '');
 
-    return '<figure class="blk blk-drawio"' +
+    return '<figure class="blk blk-drawio' + widthCls(b) + '"' +
       (b.src ? ' data-src="' + esc(b.src) + '"' : '') +
       (b.xml ? ' data-xml="' + esc(b.xml) + '"' : '') +
       (live ? ' data-live="1"' : '') +
@@ -411,12 +411,16 @@
   /* ---- embed / divider / spacer ---- */
   R.embed = function (b) {
     if (!b.url) return '';
-    return '<div class="blk blk-video"><div class="vbox">' +
+    return '<div class="blk blk-video' + widthCls(b) + '"><div class="vbox">' +
       '<iframe src="' + esc(b.url) + '" title="embed" loading="lazy" allowfullscreen></iframe>' +
       '</div></div>';
   };
-  R.divider = function () { return '<hr class="blk" style="border:0;border-top:var(--bw) solid var(--c-rule-soft)">'; };
-  R.spacer  = function (b) { return '<div class="blk" style="height:' + (b.size || 24) + 'px"></div>'; };
+  R.divider = function (b) {
+    return '<hr class="blk' + widthCls(b) + '" style="border:0;border-top:var(--bw) solid var(--c-rule-soft)">';
+  };
+  R.spacer  = function (b) {
+    return '<div class="blk' + widthCls(b) + '" style="height:' + (b.size || 24) + 'px"></div>';
+  };
 
   /* ---- 首页专用 ---- */
   R.hero = function (b) {

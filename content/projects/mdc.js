@@ -1,4 +1,4 @@
-/* content/projects/mdc.js — 学术线：Mathematics Distillation Challenge */
+/* content/projects/mdc.js — SAIR比赛线：Mathematics Distillation Challenge */
 defineStation({
   id: 'mdc',
   mapLabel: { zh: 'MDC', en: 'MDC' },
@@ -54,16 +54,16 @@ defineStation({
     { type: 'heading', text: { zh: '规则的来历', en: 'Where the rules came from' }, level: 3 },
     { type: 'text', text: {
       zh: '规则前后写了很多轮。先从模型的常见错法里反推。它爱偷偷加上结合律，爱把长得不一样当成推不出，会忘记变量是任意的，也常在纯文本里脑补运算表。每一条错法对应一个不变量。\n\n' +
-          '然后离线验证。写了个脚本，在两千万级的有序对上扫这组规则，看覆盖率和误杀率。判假规则要求零误杀，宁可漏掉，也不能把真命题判成假。',
+          '然后离线验证。写了个脚本，在两千万级的有序对上扫这组规则，看覆盖率和误杀率。',
       en: 'The rules went through many rounds. I reverse-engineered them from the mistakes models keep making. They sneak in associativity, treat different-looking syntax as non-implication, forget that the variables are arbitrary, and invent operation tables out of plain text. Each mistake maps to an invariant.\n\n' +
-          'Then offline validation. A script swept these rules over tens of millions of ordered pairs, measuring coverage and false-kill rate. A false-verdict rule has to be zero false-kill. Better to miss a case than to call a true claim false.'
+          'Then offline validation. A script swept these rules over tens of millions of ordered pairs, measuring coverage and false-kill rate.'
     } },
 
     { type: 'heading', text: { zh: '精进', en: 'Sharpening' }, level: 3 },
     { type: 'text', text: {
-      zh: '从 4 月中到下旬，秘籍中英各改了十几版。早期版本规则少、叙述长。后期调了个方向，规则写成可机械执行的步骤，配上一两道完整例题，自然语言解释尽量删。\n\n' +
+      zh: '从 4 月中到下旬，秘籍改了十几版。早期版本规则少、叙述长。后期调了个方向，规则写成可机械执行的步骤，配上一两道完整例题，自然语言解释尽量删。\n\n' +
           '改动依据是错题整理。把 playground 里模型答错的题按错法归类，看是规则没触发、触发了但表述被模型理解歪了、还是根本覆盖不到。有一版把某条规则从两行提示改成一套分步算法加一个算例，触发率翻了几倍，精度没掉。',
-      en: 'From mid to late April the cheatsheet went through over a dozen revisions in each language. Early versions had few rules and long prose. Later I flipped it. Rules became mechanically executable steps, each with one or two fully worked examples, and the natural-language explanations got cut as far as possible.\n\n' +
+      en: 'From mid to late April the cheatsheet went through over a dozen revisions. Early versions had few rules and long prose. Later I flipped it. Rules became mechanically executable steps, each with one or two fully worked examples, and the natural-language explanations got cut as far as possible.\n\n' +
           'What drove the edits was the error log. I grouped the problems the model missed in playground by failure mode, to see whether a rule never fired, fired but got misread, or never covered the case at all. One revision turned a two-line hint into a step-by-step algorithm with a worked example. Trigger rate went up several times, and precision held.'
     } },
 
@@ -77,7 +77,7 @@ defineStation({
 
     { type: 'heading', text: { zh: 'Stage 2 与 Lean 证书', en: 'Stage 2 and Lean certificates' } },
     { type: 'text', text: {
-      zh: 'Stage 2 换了判定方式。真命题要有 Lean 4 证明，假命题要有反例原群，有限的给乘法表，无限的给出构造。判定器只认机器可核验的证书，没有部分分。\n\n' +
+      zh: 'Stage 2 换了判定方式。真命题要有 Lean 4 证明，假命题要有反例原群，有限的给乘法表，无限的给出构造。判定器只认机器可核验的证书，没有步骤分。\n\n' +
           '提交物是单个 solver.py，上限 500KB。Solo 和 Marathon 是两套预算。前者一题一进程、时间宽。后者一批题共享总预算，必须给题分优先级。每个赛道又分为调用 gpt-oss-120 和 Gemma 4 两个模型，我设计的是同一份代码，兼容两路。',
       en: 'Stage 2 changed the rules of judgment. A true claim needs a Lean 4 proof. A false claim needs a counterexample magma, a multiplication table when it is finite, a construction when it is not. The judge only accepts machine-checkable certificates, and there is no partial credit.\n\n' +
           'The submission is a single solver.py, capped at 500KB. Solo and Marathon are two budget regimes. Solo gives one problem per process and plenty of time. Marathon shares one budget across a batch of problems, so the solver has to triage. Each track is scored with gpt-oss-120 and with Gemma 4. I designed one codebase that fits both.'

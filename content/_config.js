@@ -2,7 +2,7 @@
    _config.js — 站点结构与线路几何 / Structure & network geometry
    全站唯一的「布局文件」。内容文件（content/*.js）只管内容，不管位置。
 
-   ── 世界的形状（全部直角，没有斜线）────────────────────
+   ── 世界的形状（主走廊由直角构成，分支线可走任意折线）──────────
    首页：学术线从中央站竖直向上出屏，生活线竖直向下出屏，直快线笔直向右。
    竖直段长度是 rise，很大，所以首页看不到任何拐角。
 
@@ -18,11 +18,19 @@
    这里它串联学术线和生活线中挑出来的几个项目，用作作品集主线。
    停哪几站完全由下面 order 里的 on 决定，随时可加可减。
 
+   ── 分支线是什么 ──────────────────────────────────────
+   kind:'branch' 的线从父线某站（parent / at）起步，shape 是相对父站的
+   折线顶点，可竖直、水平、斜线或任意拐弯。站点沿本线 order 排在折线上，
+   位置与取景框由几何推导。父站自动成为换乘站；分支不进顶栏，聚焦时
+   顶栏收起、地图条带展开，镜头按 viewSpan 缩放并支持上下滚动。
+
    ── 什么是算出来的（不用手写坐标）────────────────────
    · 每个项目的 x        ← corridor.order 里的位置 × step
    · 每条线各自的站点表   ← order 里每项的 on
-   · 每条轨道的高度       ← 该线的 row × rowGap
-   · 所有拐角与轨道末端   ← rise / turnX / margin
+   · 每条轨道的高度       ← 该线的 row × rise
+   · 走廊内各行的高度     ← 行差 × rowGap
+   · 所有拐角与轨道末端   ← startX / step / margin
+   · 分支站点位置        ← parent / at + shape 折线 + order / stopAt
    · 镜头路点            ← 「第几段 + 段内位置」，几何一改也不会脱轨
    · 缩略图              ← 数出来的行数、站点数、支线数
 
@@ -91,8 +99,7 @@ defineConfig({
       { id: 'aileap',    on: ['academic', 'life', 'express'] },
       { id: 'sunnybear', on: ['academic', 'express'] },
       { id: 'shidunzi',  on: ['life', 'express'] },
-      { id: 'mdc',       on: ['academic'] },
-      { id: 'modular',   on: ['academic'] },
+      { id: 'sair',      on: ['academic'] },
       { id: 'eraser',    on: ['academic', 'life'] },
       { id: 'oss',       on: ['academic', 'life'] },
       { id: 'tuxun',     on: ['life'] },
@@ -170,6 +177,26 @@ defineConfig({
         { seg: 0, f: 0.94, r: 9, kMul: 1.70, at: 0.60 },
         { seg: 1, d: 350,  r: 9, kMul: 1.35, at: 0.72 }
       ]
+    },
+
+    /* 分支线：从 academic 线的 sair 换乘站垂直向上伸出一条线。
+       shape 是相对父站的折线顶点，可竖直、水平、斜线或任意拐弯；
+       order 是本线站点表，沿折线均匀放置，也可用 stopAt 给距离。
+       labelSide 决定站名朝哪边。分支线不进顶栏；聚焦时顶栏收起、
+       让出的空间并入地图条带，缩略图同步放大，父线站点保留可点，
+       分支按 viewSpan 缩放、可上下滚动，轨道继续向上伸出屏幕。 */
+    sair: {
+      kind: 'branch',
+      parent: 'academic', at: 'sair',
+      shape: [[0, 0], [0, -1000]],
+      stopAt: [150, 300, 450],
+      label: { zh: 'SAIR比赛线', en: 'SAIR Competitions' },
+      retroLabel: { zh: 'SAIR比赛', en: 'SAIR Competitions' },
+      desc:  { zh: 'SAIR 基金会的系列比赛', en: 'Competition series from the SAIR Foundation' },
+      color: 'var(--c-sair)', code: 'S',
+      order: ['mdc', 'modular', 'lkc'],
+      viewSpan: 320,
+      labelSide: 'right'
     },
 
     /* 信息线：三条独立短线，各自 45° 斜出中央站再拐平，不共用轨道 */

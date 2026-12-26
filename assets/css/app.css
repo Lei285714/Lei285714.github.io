@@ -182,7 +182,8 @@ body[data-view="line"] .mk--corridor:not(.is-current-line) .mk__num { display: n
 /* ---------------- 方形缩略图 ---------------- */
 #minimap {
   position: fixed; z-index: 40; left: 0; top: var(--topbar-h);
-  width: var(--strip-h); height: var(--strip-h);
+  width: calc(var(--strip-h) + var(--strip-hold) * var(--bar-h) * var(--bar-shift));
+  height: calc(var(--strip-h) + var(--strip-hold) * var(--bar-h) * var(--bar-shift));
   background: var(--c-bg-2);
   border-right: var(--bw-thick) solid var(--c-rule);
   border-bottom: var(--bw-thick) solid var(--c-rule);
@@ -210,7 +211,8 @@ body[data-view="line"] #minimap { display: block; }
 /* ---------------- 内容页（整页） ---------------- */
 #content {
   position: fixed; z-index: 30; left: 0; right: 0;
-  top: calc(var(--topbar-h) + var(--strip-h)); bottom: 0;
+  top: calc(var(--topbar-h) + var(--strip-h) + var(--strip-hold) * var(--bar-h) * var(--bar-shift));
+  bottom: 0;
   overflow-y: auto; overscroll-behavior: contain;
   background: var(--c-bg);
   opacity: 0; pointer-events: none;
@@ -300,7 +302,7 @@ body[data-view="line"] #content { opacity: 1; pointer-events: auto; }
 /* 图框：image / gallery / steps 三个块共用同一个，改一处三处都变 */
 .img__box { display: block; border: var(--bw) solid var(--c-rule); background: var(--c-bg-2); }
 .img__box.is-bare { border: 0; background: none; }
-.img__box img { display: block; width: 100%; height: auto; }
+.img__box img { display: block; width: 100%; max-width: 100%; height: auto; }
 .gal__item figcaption, .blk-image figcaption {
   margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--c-ink-2); }
 
@@ -560,6 +562,16 @@ body[data-view="cover"] #content { opacity: 0; pointer-events: none; }
 #retro { display: none; }
 
 /* ---------------- 响应式 ---------------- */
+@media (max-width: 1200px) {
+  /* 线路多到顶栏放不下时，让线路区横向滚动，不把右侧开关挤出屏幕 */
+  .bar-right { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+  .filters { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; padding: 0 7px; }
+  .toggle { min-width: 48px; padding: 0 var(--sp-2); }
+  .toggles { flex: 0 0 auto; }
+}
+
 @media (max-width: 900px) {
   /* 手机上没有侧栏也没有沟槽，出血的算式跟着归零，不用另写一套 */
   :root { --bar-h: 52px; --strip-h: 132px;
@@ -578,7 +590,7 @@ body[data-view="cover"] #content { opacity: 0; pointer-events: none; }
   .toggle { min-width: 0; padding: 0 7px; font-size: 10px; letter-spacing: .02em; }
   .hint-dot { width: 22px; flex: 0 0 22px; font-size: var(--fs-xs); }
   #tip { font-size: var(--fs-xs); }
-  #minimap { width: var(--strip-h); height: var(--strip-h); padding: var(--sp-2); }
+  #minimap { padding: var(--sp-2); }
   .mini-label { display: none; }
   #minimap svg { height: 100%; }
   .page { grid-template-columns: 1fr; gap: var(--sp-5);
@@ -604,6 +616,13 @@ body[data-view="cover"] #content { opacity: 0; pointer-events: none; }
     max-height: 40vh; padding: var(--sp-4); }
   .brand__tag { display: none; }
   #hint { display: none; }
+}
+
+@media (max-width: 300px) {
+  .brand { width: auto; flex: 0 0 auto; padding: 0 6px; border-right: 0; }
+  .brand__title { max-width: 58px; }
+  .chip { padding: 0 5px; }
+  .toggle { padding: 0 5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
